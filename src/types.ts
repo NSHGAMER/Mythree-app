@@ -130,6 +130,9 @@ export interface AppSettings {
   maintenance_message: string | null
   registration_fee: number
   registration_payment_required: boolean
+  exam_max_pages?: number
+  storage_quota_mb?: number
+  answer_sheet_retention_days?: number
 }
 
 export interface ChapterCard {

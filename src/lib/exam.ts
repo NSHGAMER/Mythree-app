@@ -25,7 +25,7 @@ export function suggestedExamMonth(registeredIso: string) {
  * Shrinks a phone photo of an answer page to ~1600 px on the long side as JPEG.
  * Typical result: 150–350 KB, which keeps total storage inside the free tier.
  */
-export async function compressImage(file: File, maxSide = 1600, quality = 0.72): Promise<Blob> {
+export async function compressImage(file: File, maxSide = 1400, quality = 0.65): Promise<Blob> {
   const bitmap = await createImageBitmap(file).catch(() => null)
   if (!bitmap) return file
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))

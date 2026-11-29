@@ -9,7 +9,7 @@ begin
   if (select email from auth.users where id = auth.uid()) <> 'e2e-runner@mythree.test' then
     raise exception 'FORBIDDEN' using errcode = '42501';
   end if;
-  if p_email !~ '^[a-z0-9._-]+\+mythree-e2e-[0-9]+@' then raise exception 'NOT_A_TEST_ADDRESS' using errcode = '22023'; end if;
+  if p_email !~ '^[a-z0-9._-]+\+mythree-e2e-[0-9a-z-]+@' then raise exception 'NOT_A_TEST_ADDRESS' using errcode = '22023'; end if;
   return (select t.token_hash from auth.one_time_tokens t join auth.users u on u.id = t.user_id
           where lower(u.email) = lower(p_email) and t.token_type = 'confirmation_token' order by t.created_at desc limit 1);
 end $$;

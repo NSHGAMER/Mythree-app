@@ -80,7 +80,8 @@ export function clearPersonalCache() {
   inflight.clear()
 }
 
-const RETRYABLE = /NetworkError|Failed to fetch|fetch failed|timeout|504|503|502|429|PGRST003|upstream|over_request_rate_limit|Load failed/i
+// ORDER_IN_PROGRESS / STATUS_CHECK_FAILED / lock_not_available are safe to repeat for the registration calls that use them.
+const RETRYABLE = /NetworkError|Failed to fetch|fetch failed|Failed to send a request|timeout|504|503|502|429|PGRST003|upstream|over_request_rate_limit|Load failed|ORDER_IN_PROGRESS|STATUS_CHECK_FAILED|lock_not_available|could not obtain lock/i
 
 export function isRetryable(err: unknown) {
   const m = err instanceof Error ? err.message : String(err)

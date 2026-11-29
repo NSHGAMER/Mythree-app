@@ -1,7 +1,7 @@
 import { Activity, BookOpenCheck, GraduationCap, HandHeart, MessageCircleQuestion, ScrollText, UserPlus, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { buttonClass, Card, EmptyState, PageHeader, SkeletonCards, StatCard } from '../../components/ui'
+import { Alert, buttonClass, Card, EmptyState, PageHeader, SkeletonCards, StatCard } from '../../components/ui'
 import { useAsync, useDocumentTitle } from '../../hooks/useAsync'
 import { api } from '../../lib/api'
 import { friendlyError } from '../../lib/errors'
@@ -33,6 +33,19 @@ const tooltipStyle = {
 }
 const axis = { stroke: 'var(--ink-3)', fontSize: 12, tickLine: false, axisLine: false }
 
+/** Shown only when file storage needs attention (Supabase Free = 1 GB) – keeps the overview unchanged otherwise. */
+function StorageNotice() {
+  const { data } = useAsync(() => api.admin.storageStatus(), [])
+  if (!data || (data.percent < 70 && data.overdue_purges === 0)) return null
+  const mb = (b: number) => `${Math.round(b / 1048576)} MB`
+  return (
+    <Alert tone={data.percent >= 90 ? 'danger' : 'gold'}>
+      File storage {data.percent}% used ({mb(data.total_bytes)} of {mb(data.quota_bytes)}; answer sheets {mb(data.answer_sheet_bytes)}).
+      {data.overdue_purges > 0 && <> {data.overdue_purges} evaluated sitting(s) are older than {data.retention_days} days – download the ZIP and remove the images in <Link to="/admin/evaluation" className="font-semibold underline">Evaluation</Link>.</>}
+    </Alert>
+  )
+}
+
 export default function AdminOverview() {
   useDocumentTitle('Admin overview')
   const { data, error, loading, reload } = useAsync(() => api.admin.analytics() as Promise<unknown> as Promise<Analytics>, [])
@@ -48,6 +61,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-6">
       <PageHeader title="Overview" subtitle="Programme health at a glance." actions={<Link to="/admin/members" className={buttonClass('primary', 'sm')}><Users className="size-4" /> Member table</Link>} />
+      <StorageNotice />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard icon={<Users className="size-5" />} label="Members" value={num(data.members)} sub={`+${data.new_this_week} this week`} />

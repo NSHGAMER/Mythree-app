@@ -50,7 +50,7 @@ async function req(step, url, init = {}) {
 const jsonHeaders = (tok) => ({ apikey: KEY, 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) })
 
 // the runner account may read confirmation tokens via the staging-only helper
-const runner = await req('runner_login', `${URL_}/auth/v1/token?grant_type=password`, { method: 'POST', headers: jsonHeaders(), body: JSON.stringify({ email: 'e2e-runner@mythree.test', password: process.env.E2E_RUNNER_PASSWORD }) })
+const runner = await req('runner_login', `${URL_}/auth/v1/token?grant_type=password`, { method: 'POST', headers: jsonHeaders(), body: JSON.stringify({ email: 'e2e-runner@mythree.test', password: process.env.E2E_RUNNER_PASSWORD ?? process.env.LOADTEST_PASSWORD }) })
 if (runner.status !== 200) throw new Error(`runner login failed: ${runner.status} ${runner.text}`)
 const RUNNER = runner.json.access_token
 

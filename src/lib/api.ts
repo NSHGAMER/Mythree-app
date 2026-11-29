@@ -66,6 +66,11 @@ async function invoke<T>(fn: string, body?: Record<string, unknown>): Promise<T>
   return data as T
 }
 
+/** Edge Function calls that are idempotent on the server (same idempotency key / read-only) may be retried. */
+function invokeRetry<T>(fn: string, body?: Record<string, unknown>): Promise<T> {
+  return withRetry(() => invoke<T>(fn, body), { retries: 4, baseMs: 800, maxMs: 8000, onRetry: (a) => retryListeners.forEach((l) => l(fn, a)) })
+}
+
 export const api = {
   // Public
   settings: (fresh = false) => {
@@ -143,14 +148,14 @@ export const api = {
   // Registration fee (mandatory ₹151)
   myRegistration: () => rpc<RegistrationInfo>('my_registration'),
   registrationOrder: (idempotencyKey: string) =>
-    invoke<
+    invokeRetry<
       | { status: 'confirmed'; member_uid: string }
       | { status: 'pending'; order_id: string; key_id: string; amount_paise: number; currency: string; payment_id: string; prefill: Record<string, string | undefined> }
     >('registration-order', { idempotency_key: idempotencyKey }),
   registrationVerify: (p: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) =>
     invoke<{ verified: boolean; duplicate?: boolean; member_uid?: string }>('registration-verify', p),
   registrationStatus: () =>
-    invoke<{ status: 'confirmed' | 'pending' | 'processing'; member_uid?: string; recovered?: boolean; gateway?: string }>('registration-status'),
+    invokeRetry<{ status: 'confirmed' | 'pending' | 'processing'; member_uid?: string; recovered?: boolean; gateway?: string }>('registration-status'),
 
   // Edge functions
   sendOtp: () => invoke<{ sent: boolean; expires_in: number; resend_in: number }>('otp-send'),
@@ -169,6 +174,7 @@ export const api = {
   // Admin
   admin: {
     analytics: () => rpc<Record<string, unknown>>('admin_analytics'),
+    storageStatus: () => rpc<{ total_bytes: number; answer_sheet_bytes: number; quota_bytes: number; percent: number; retention_days: number; overdue_purges: number; awaiting_evaluation: number }>('admin_storage_status'),
     members: (p: { search?: string; filter?: string; sort?: string; dir?: string; limit?: number; offset?: number }) =>
       rpc<MemberRow[]>('admin_member_overview', {
         p_search: p.search ?? null,

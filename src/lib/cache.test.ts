@@ -51,3 +51,13 @@ describe('retry with backoff', () => {
     expect(isRetryable(new Error('NOT_ELIGIBLE'))).toBe(false)
   })
 })
+
+describe('registration recovery errors are retryable', () => {
+  it('treats overload and in-progress answers as safe to repeat', () => {
+    expect(isRetryable(new Error('ORDER_IN_PROGRESS'))).toBe(true)
+    expect(isRetryable(new Error('STATUS_CHECK_FAILED'))).toBe(true)
+    expect(isRetryable(new Error('canceling statement due to statement timeout'))).toBe(true)
+    expect(isRetryable(new Error('Failed to send a request to the Edge Function'))).toBe(true)
+    expect(isRetryable(new Error('PAYMENT_VERIFICATION_FAILED'))).toBe(false)
+  })
+})

@@ -47,3 +47,20 @@ No code change. Costs ≈ ₹2,743/month incl. GST, which is over budget (see `L
 - **First online exam on Free:** Plan A (batches of ≤ 250, purge within 7 days, page cap). This is cheapest and needs only a small code change.
 - **When online sittings per round exceed ~400, or before results are kept longer:** Plan B (R2), still ₹0.
 - Never make the answer-sheet bucket public. Never e-mail answer sheets.
+
+## 7. Implemented (29 Nov 2026 – branch + staging only, migration 0011)
+| Control | Where | Verified |
+|---|---|---|
+| Max **15 pages** per sitting, enforced by the database (`TOO_MANY_PAGES`) and the exam room (stops adding pages) | `app_settings.exam_max_pages`, trigger `exam_submission_pages_limit`, `ExamRoom.tsx` | `tests/db/resume_suite.sql`: page 15 accepted, page 16 refused |
+| Smaller photos: 1,400 px, JPEG quality 0.65 (≈ 30 % smaller than before) | `src/lib/exam.ts` | unit tests pass; real phone photos to be measured in the first pilot |
+| Storage quota and retention period as settings (`storage_quota_mb` = 1024, `answer_sheet_retention_days` = 7) | `app_settings` | migration applied on staging |
+| Admin warning on the Overview page when storage ≥ 70 % or evaluated sittings are older than the retention period | `admin_storage_status()`, `Overview.tsx` | typecheck + unit tests; shown only when action is needed |
+| Private bucket, members upload only into their own session folder before the deadline, admins read via signed URLs | migration 0007 | database tests (46/46) |
+
+## 8. Retention procedure (organisation)
+1. **Within 7 days of an exam batch:** evaluate every sitting (Admin → Evaluation).
+2. For each evaluated sitting: **Download ZIP** → store it in the organisation's encrypted drive (folder per batch, access limited to examiners).
+3. Press **Remove images**. The database records the purge (`purged_at`) and an audit-log entry. The app only allows this after a result has been saved.
+4. The Overview warning disappears when nothing is overdue and storage is below 70 %.
+5. **Archive retention:** delete the ZIPs from the drive 6 months after results are published, unless an appeal is open (adjust to the organisation's policy).
+6. Never make the bucket public, never e-mail answer sheets, and never upload them anywhere else.

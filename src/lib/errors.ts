@@ -27,6 +27,7 @@ const MESSAGES: Record<string, string> = {
   EXAM_NOT_SCHEDULED: 'Your exam date has not been published yet.',
   EXAM_NOT_OPEN: 'The examination has not opened yet.',
   EXAM_ENTRY_CLOSED: 'The time to start this examination has passed. Please contact the organisation.',
+  TOO_MANY_PAGES: 'You have reached the maximum number of answer-sheet pages for this exam.',
   EXAM_CLOSED: 'The examination time is over – uploads and submission are closed.',
   NOT_ONLINE_EXAM: 'Your exam preference is offline (paper by post).',
   PAPER_NOT_READY: 'The question paper is not available yet.',

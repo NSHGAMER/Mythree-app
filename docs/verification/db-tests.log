@@ -1,55 +1,55 @@
 
  RUN  v5.1.2 C:/ALL Codings/App-Main/Mythree
 
- ✓ tests/db/phases.test.ts > registration & member IDs > a pending member sees the ₹151 fee and no UID yet 249ms
- ✓ tests/db/phases.test.ts > registration & member IDs > a pending member cannot open videos or challenges 268ms
- ✓ tests/db/phases.test.ts > registration & member IDs > confirmed members have a permanent UID of 4 letters + last 4 phone digits 96ms
- ✓ tests/db/phases.test.ts > registration & member IDs > members cannot read other members’ registration payments or call admin registration functions 324ms
- ✓ tests/db/phases.test.ts > registration & member IDs > anonymous visitors can no longer probe phone numbers 88ms
- ✓ tests/db/phases.test.ts > registration & member IDs > admin can search registrations by UID and phone 229ms
- ✓ tests/db/phases.test.ts > registration & member IDs > manual confirmation needs a reference, assigns a UID and is audited 288ms
- ✓ tests/db/phases.test.ts > registration & member IDs > registration-status function: pending stays pending without a gateway; confirmed returns the UID 1175ms
- ✓ tests/db/phases.test.ts > registration & member IDs > scheduled job endpoints reject calls without the Vault secret 457ms
- ✓ tests/db/phases.test.ts > video lessons > members see published lessons only after their scheduled time 83ms
- ✓ tests/db/phases.test.ts > video lessons > members cannot write progress directly 68ms
- ✓ tests/db/phases.test.ts > video lessons > seeking to the end does not complete a video 154ms
- ✓ tests/db/phases.test.ts > video lessons > real-time playback completes the video, awards XP once, and resumes from the last position 31424ms
- ✓ tests/db/phases.test.ts > admin-managed daily challenge sets > a configured set replaces the automatic questions for the day 261ms
- ✓ tests/db/phases.test.ts > admin-managed daily challenge sets > members cannot create challenge sets 88ms
- ✓ tests/db/phases.test.ts > online examination > members cannot read the question paper before starting 76ms
- ✓ tests/db/phases.test.ts > online examination > offline or unapproved members cannot start the online exam 532ms
- ✓ tests/db/phases.test.ts > online examination > START creates one session with a 3-hour server deadline; pressing again resumes it 151ms
- ✓ tests/db/phases.test.ts > online examination > the member can open the paper during the session 67ms
- ✓ tests/db/phases.test.ts > online examination > submitting with no pages is refused 101ms
- ✓ tests/db/phases.test.ts > online examination > uploads only into the member’s own session folder, and registration checks the file exists 586ms
- ✓ tests/db/phases.test.ts > online examination > SUBMIT is final and idempotent; uploads are refused afterwards 255ms
- ✓ tests/db/phases.test.ts > online examination > admin sees the submission and can view the uploaded page 117ms
- ✓ tests/db/phases.test.ts > online examination > results stay hidden until published, and published results are never silently overwritten 425ms
- ✓ tests/db/phases.test.ts > online examination > Excel import: dry run lists unknown UIDs, duplicates, bad rows and published results without changing anything 442ms
- ✓ tests/db/phases.test.ts > online examination > members cannot call evaluation functions 66ms
- ✓ tests/db/phases.test.ts > dashboard & leaderboard snapshot > dashboard returns UID, registration, videos and exam schedule in one read 100ms
- ✓ tests/db/phases.test.ts > dashboard & leaderboard snapshot > leaderboard is served from the snapshot and excludes pending members 81ms
- ✓ tests/db/phases.test.ts > dashboard & leaderboard snapshot > admin system health is admin-only 410ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > a member only sees their own profile 81ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > anonymous visitors see no profiles 61ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > members cannot read questions or answer keys directly 139ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > members cannot change their XP or role 137ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > members can update their own address but not someone else’s 167ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > members cannot insert contributions or call payment functions 127ms
- ✓ tests/db/integration.test.ts > row level security & role permissions > admin functions are forbidden to members and allowed to admins 194ms
- ✓ tests/db/integration.test.ts > chapter tests, completion and XP > later chapters are locked until earlier ones are completed 73ms
- ✓ tests/db/integration.test.ts > chapter tests, completion and XP > a failed attempt gives effort XP once; resubmitting the same attempt is idempotent 338ms
- ✓ tests/db/integration.test.ts > chapter tests, completion and XP > passing marks the chapter complete and awards chapter XP exactly once 441ms
- ✓ tests/db/integration.test.ts > chapter tests, completion and XP > awards badges (first chapter) server-side 67ms
- ✓ tests/db/integration.test.ts > daily & weekly challenges > one daily challenge per day; XP awarded once 255ms
- ✓ tests/db/integration.test.ts > daily & weekly challenges > weekly challenge is graded against the weekly pass mark 144ms
- ✓ tests/db/integration.test.ts > final exam readiness > is refused until every chapter is complete 52ms
- ✓ tests/db/integration.test.ts > final exam readiness > after completing all chapters: request saved with days taken, admin notified, idempotent 2057ms
- ✓ tests/db/integration.test.ts > leaderboard & chatbot > leaderboard masks surnames and marks the caller 80ms
- ✓ tests/db/integration.test.ts > leaderboard & chatbot > chatbot only answers from published FAQs 159ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > a pending member sees the ₹151 fee and no UID yet 300ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > a pending member cannot open videos or challenges 278ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > confirmed members have a permanent UID of 4 letters + last 4 phone digits 110ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > members cannot read other members’ registration payments or call admin registration functions 292ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > anonymous visitors can no longer probe phone numbers 91ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > admin can search registrations by UID and phone 217ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > manual confirmation needs a reference, assigns a UID and is audited 370ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > registration-status function: pending stays pending without a gateway; confirmed returns the UID 1127ms
+ ✓ tests/db/phases.test.ts > registration & member IDs > scheduled job endpoints reject calls without the Vault secret 877ms
+ ✓ tests/db/phases.test.ts > video lessons > members see published lessons only after their scheduled time 103ms
+ ✓ tests/db/phases.test.ts > video lessons > members cannot write progress directly 77ms
+ ✓ tests/db/phases.test.ts > video lessons > seeking to the end does not complete a video 178ms
+ ✓ tests/db/phases.test.ts > video lessons > real-time playback completes the video, awards XP once, and resumes from the last position 32621ms
+ ✓ tests/db/phases.test.ts > admin-managed daily challenge sets > a configured set replaces the automatic questions for the day 380ms
+ ✓ tests/db/phases.test.ts > admin-managed daily challenge sets > members cannot create challenge sets 103ms
+ ✓ tests/db/phases.test.ts > online examination > members cannot read the question paper before starting 71ms
+ ✓ tests/db/phases.test.ts > online examination > offline or unapproved members cannot start the online exam 782ms
+ ✓ tests/db/phases.test.ts > online examination > START creates one session with a 3-hour server deadline; pressing again resumes it 201ms
+ ✓ tests/db/phases.test.ts > online examination > the member can open the paper during the session 74ms
+ ✓ tests/db/phases.test.ts > online examination > submitting with no pages is refused 91ms
+ ✓ tests/db/phases.test.ts > online examination > uploads only into the member’s own session folder, and registration checks the file exists 844ms
+ ✓ tests/db/phases.test.ts > online examination > SUBMIT is final and idempotent; uploads are refused afterwards 323ms
+ ✓ tests/db/phases.test.ts > online examination > admin sees the submission and can view the uploaded page 212ms
+ ✓ tests/db/phases.test.ts > online examination > results stay hidden until published, and published results are never silently overwritten 561ms
+ ✓ tests/db/phases.test.ts > online examination > Excel import: dry run lists unknown UIDs, duplicates, bad rows and published results without changing anything 485ms
+ ✓ tests/db/phases.test.ts > online examination > members cannot call evaluation functions 83ms
+ ✓ tests/db/phases.test.ts > dashboard & leaderboard snapshot > dashboard returns UID, registration, videos and exam schedule in one read 118ms
+ ✓ tests/db/phases.test.ts > dashboard & leaderboard snapshot > leaderboard is served from the snapshot and excludes pending members 128ms
+ ✓ tests/db/phases.test.ts > dashboard & leaderboard snapshot > admin system health is admin-only 407ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > a member only sees their own profile 203ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > anonymous visitors see no profiles 54ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > members cannot read questions or answer keys directly 143ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > members cannot change their XP or role 176ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > members can update their own address but not someone else’s 139ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > members cannot insert contributions or call payment functions 123ms
+ ✓ tests/db/integration.test.ts > row level security & role permissions > admin functions are forbidden to members and allowed to admins 195ms
+ ✓ tests/db/integration.test.ts > chapter tests, completion and XP > later chapters are locked until earlier ones are completed 55ms
+ ✓ tests/db/integration.test.ts > chapter tests, completion and XP > a failed attempt gives effort XP once; resubmitting the same attempt is idempotent 291ms
+ ✓ tests/db/integration.test.ts > chapter tests, completion and XP > passing marks the chapter complete and awards chapter XP exactly once 418ms
+ ✓ tests/db/integration.test.ts > chapter tests, completion and XP > awards badges (first chapter) server-side 51ms
+ ✓ tests/db/integration.test.ts > daily & weekly challenges > one daily challenge per day; XP awarded once 226ms
+ ✓ tests/db/integration.test.ts > daily & weekly challenges > weekly challenge is graded against the weekly pass mark 120ms
+ ✓ tests/db/integration.test.ts > final exam readiness > is refused until every chapter is complete 60ms
+ ✓ tests/db/integration.test.ts > final exam readiness > after completing all chapters: request saved with days taken, admin notified, idempotent 1713ms
+ ✓ tests/db/integration.test.ts > leaderboard & chatbot > leaderboard masks surnames and marks the caller 54ms
+ ✓ tests/db/integration.test.ts > leaderboard & chatbot > chatbot only answers from published FAQs 151ms
 
  Test Files  2 passed (2)
       Tests  46 passed (46)
-   Start at  22:14:05
-   Duration  46.82s (tests 100%)
+   Start at  23:11:11
+   Duration  49.40s (tests 100%)
 

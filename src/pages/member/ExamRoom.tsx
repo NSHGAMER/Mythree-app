@@ -25,7 +25,8 @@ interface LocalPage {
 
 export default function ExamRoomPage() {
   useDocumentTitle('Examination')
-  const { toast, online } = useApp()
+  const { toast, online, settings } = useApp()
+  const maxPages = settings?.exam_max_pages ?? 15
   const { profile } = useAuth()
   const exam = useAsync(() => api.myExam(), [])
   const [offset, setOffset] = useState(0)
@@ -119,6 +120,10 @@ export default function ExamRoomPage() {
     for (const f of Array.from(files)) {
       if (!f.type.startsWith('image/')) continue
       while (used.has(next)) next++
+      if (next > maxPages) {
+        toast(`At most ${maxPages} answer-sheet pages can be uploaded`, 'info')
+        break
+      }
       used.add(next)
       added.push({ key: crypto.randomUUID(), page_no: next, preview: URL.createObjectURL(f), status: 'compressing', progress: 0, file: f })
     }
