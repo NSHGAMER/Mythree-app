@@ -1,0 +1,676 @@
+{
+  "started": "2026-11-29T01:04:49.821Z",
+  "target": "mythree-staging (Free/Nano)",
+  "sessions": 16,
+  "ramp_s": 10,
+  "levels": [
+    {
+      "level": "200 simultaneous users",
+      "wall_s": 35,
+      "throughput_rps": 45.7,
+      "peak_in_flight": 81,
+      "all": {
+        "n": 1600,
+        "ok": 1600,
+        "errors": 0,
+        "status": {
+          "200": 1600
+        },
+        "p50": 95,
+        "p95": 5816,
+        "p99": 15734,
+        "max": 20169
+      },
+      "steps": {
+        "my_dashboard": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 61,
+          "p95": 119,
+          "p99": 161,
+          "max": 464
+        },
+        "my_registration": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 59,
+          "p95": 332,
+          "p99": 4093,
+          "max": 14164
+        },
+        "registration-status": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 117,
+          "p95": 15610,
+          "p99": 15991,
+          "max": 20169
+        },
+        "registration-order": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 118,
+          "p95": 15699,
+          "p99": 16483,
+          "max": 17687
+        },
+        "my_exam": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 63,
+          "p95": 4590,
+          "p99": 13474,
+          "max": 13932
+        },
+        "start_exam": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 62,
+          "p95": 6790,
+          "p99": 11753,
+          "max": 12696
+        },
+        "storage_upload": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 160,
+          "p95": 402,
+          "p99": 2388,
+          "max": 2476
+        },
+        "register_exam_page": {
+          "n": 200,
+          "ok": 200,
+          "errors": 0,
+          "status": {
+            "200": 200
+          },
+          "p50": 62,
+          "p95": 9313,
+          "p99": 13855,
+          "max": 13866
+        }
+      },
+      "sample_errors": [],
+      "window_utc": [
+        "2026-11-29T01:04:49.823Z",
+        "2026-11-29T01:05:24.857Z"
+      ]
+    },
+    {
+      "level": "500 simultaneous users",
+      "wall_s": 309.8,
+      "throughput_rps": 12.9,
+      "peak_in_flight": 500,
+      "all": {
+        "n": 4000,
+        "ok": 3010,
+        "errors": 990,
+        "status": {
+          "0": 972,
+          "200": 3010,
+          "401": 1,
+          "504": 17
+        },
+        "p50": 41455,
+        "p95": 60005,
+        "p99": 60010,
+        "max": 60019
+      },
+      "steps": {
+        "my_dashboard": {
+          "n": 500,
+          "ok": 311,
+          "errors": 189,
+          "status": {
+            "0": 189,
+            "200": 311
+          },
+          "p50": 44060,
+          "p95": 60006,
+          "p99": 60009,
+          "max": 60012
+        },
+        "my_registration": {
+          "n": 500,
+          "ok": 361,
+          "errors": 139,
+          "status": {
+            "0": 139,
+            "200": 361
+          },
+          "p50": 49916,
+          "p95": 60005,
+          "p99": 60013,
+          "max": 60019
+        },
+        "registration-status": {
+          "n": 500,
+          "ok": 413,
+          "errors": 87,
+          "status": {
+            "0": 86,
+            "200": 413,
+            "401": 1
+          },
+          "p50": 39218,
+          "p95": 60005,
+          "p99": 60011,
+          "max": 60019
+        },
+        "registration-order": {
+          "n": 500,
+          "ok": 362,
+          "errors": 138,
+          "status": {
+            "0": 138,
+            "200": 362
+          },
+          "p50": 41298,
+          "p95": 60004,
+          "p99": 60013,
+          "max": 60017
+        },
+        "my_exam": {
+          "n": 500,
+          "ok": 266,
+          "errors": 234,
+          "status": {
+            "0": 222,
+            "200": 266,
+            "504": 12
+          },
+          "p50": 57055,
+          "p95": 60006,
+          "p99": 60013,
+          "max": 60018
+        },
+        "start_exam": {
+          "n": 500,
+          "ok": 325,
+          "errors": 175,
+          "status": {
+            "0": 170,
+            "200": 325,
+            "504": 5
+          },
+          "p50": 48696,
+          "p95": 60007,
+          "p99": 60013,
+          "max": 60017
+        },
+        "storage_upload": {
+          "n": 500,
+          "ok": 500,
+          "errors": 0,
+          "status": {
+            "200": 500
+          },
+          "p50": 214,
+          "p95": 1380,
+          "p99": 2816,
+          "max": 4081
+        },
+        "register_exam_page": {
+          "n": 500,
+          "ok": 472,
+          "errors": 28,
+          "status": {
+            "0": 28,
+            "200": 472
+          },
+          "p50": 12378,
+          "p95": 60001,
+          "p99": 60008,
+          "max": 60012
+        }
+      },
+      "sample_errors": [
+        "registration-status 401 {\"error\":\"NOT_AUTHENTICATED\"}",
+        "my_dashboard 0 AbortError: This operation was aborted",
+        "my_registration 0 AbortError: This operation was aborted",
+        "registration-status 0 AbortError: This operation was aborted",
+        "registration-order 0 TypeError: fetch failed",
+        "registration-status 0 TypeError: fetch failed"
+      ],
+      "window_utc": [
+        "2026-11-29T01:07:54.953Z",
+        "2026-11-29T01:13:04.771Z"
+      ]
+    },
+    {
+      "level": "1000 simultaneous users",
+      "wall_s": 444.7,
+      "throughput_rps": 17.2,
+      "peak_in_flight": 1000,
+      "all": {
+        "n": 7628,
+        "ok": 753,
+        "errors": 6875,
+        "status": {
+          "0": 6503,
+          "200": 753,
+          "429": 268,
+          "544": 104
+        },
+        "p50": 60002,
+        "p95": 60009,
+        "p99": 60014,
+        "max": 60024
+      },
+      "steps": {
+        "my_dashboard": {
+          "n": 1000,
+          "ok": 124,
+          "errors": 876,
+          "status": {
+            "0": 876,
+            "200": 124
+          },
+          "p50": 60002,
+          "p95": 60009,
+          "p99": 60013,
+          "max": 60021
+        },
+        "my_registration": {
+          "n": 1000,
+          "ok": 0,
+          "errors": 1000,
+          "status": {
+            "0": 1000
+          },
+          "p50": 60003,
+          "p95": 60009,
+          "p99": 60013,
+          "max": 60024
+        },
+        "registration-status": {
+          "n": 1000,
+          "ok": 0,
+          "errors": 1000,
+          "status": {
+            "0": 1000
+          },
+          "p50": 60002,
+          "p95": 60008,
+          "p99": 60014,
+          "max": 60018
+        },
+        "registration-order": {
+          "n": 1000,
+          "ok": 0,
+          "errors": 1000,
+          "status": {
+            "0": 1000
+          },
+          "p50": 60002,
+          "p95": 60009,
+          "p99": 60013,
+          "max": 60019
+        },
+        "my_exam": {
+          "n": 1000,
+          "ok": 0,
+          "errors": 1000,
+          "status": {
+            "0": 1000
+          },
+          "p50": 60003,
+          "p95": 60009,
+          "p99": 60015,
+          "max": 60023
+        },
+        "start_exam": {
+          "n": 1000,
+          "ok": 1,
+          "errors": 999,
+          "status": {
+            "0": 999,
+            "200": 1
+          },
+          "p50": 60002,
+          "p95": 60009,
+          "p99": 60016,
+          "max": 60020
+        },
+        "storage_upload": {
+          "n": 1000,
+          "ok": 628,
+          "errors": 372,
+          "status": {
+            "200": 628,
+            "429": 268,
+            "544": 104
+          },
+          "p50": 8778,
+          "p95": 16972,
+          "p99": 17890,
+          "max": 18657
+        },
+        "register_exam_page": {
+          "n": 628,
+          "ok": 0,
+          "errors": 628,
+          "status": {
+            "0": 628
+          },
+          "p50": 60002,
+          "p95": 60011,
+          "p99": 60016,
+          "max": 60017
+        }
+      },
+      "sample_errors": [
+        "my_dashboard 0 AbortError: This operation was aborted",
+        "my_registration 0 AbortError: This operation was aborted",
+        "registration-status 0 TypeError: fetch failed",
+        "registration-status 0 AbortError: This operation was aborted",
+        "registration-order 0 AbortError: This operation was aborted",
+        "my_exam 0 AbortError: This operation was aborted"
+      ],
+      "window_utc": [
+        "2026-11-29T01:15:34.872Z",
+        "2026-11-29T01:22:59.571Z"
+      ]
+    },
+    {
+      "level": "1500 simultaneous users",
+      "wall_s": 442.2,
+      "throughput_rps": 27.1,
+      "peak_in_flight": 1500,
+      "all": {
+        "n": 11983,
+        "ok": 1531,
+        "errors": 10452,
+        "status": {
+          "0": 10246,
+          "200": 1531,
+          "401": 189,
+          "429": 17
+        },
+        "p50": 60002,
+        "p95": 60008,
+        "p99": 60012,
+        "max": 60026
+      },
+      "steps": {
+        "my_dashboard": {
+          "n": 1500,
+          "ok": 48,
+          "errors": 1452,
+          "status": {
+            "0": 1452,
+            "200": 48
+          },
+          "p50": 60002,
+          "p95": 60007,
+          "p99": 60010,
+          "max": 60017
+        },
+        "my_registration": {
+          "n": 1500,
+          "ok": 0,
+          "errors": 1500,
+          "status": {
+            "0": 1500
+          },
+          "p50": 60003,
+          "p95": 60008,
+          "p99": 60013,
+          "max": 60026
+        },
+        "registration-status": {
+          "n": 1500,
+          "ok": 0,
+          "errors": 1500,
+          "status": {
+            "0": 1500
+          },
+          "p50": 60002,
+          "p95": 60008,
+          "p99": 60013,
+          "max": 60020
+        },
+        "registration-order": {
+          "n": 1500,
+          "ok": 0,
+          "errors": 1500,
+          "status": {
+            "0": 1311,
+            "401": 189
+          },
+          "p50": 60002,
+          "p95": 60008,
+          "p99": 60012,
+          "max": 60018
+        },
+        "my_exam": {
+          "n": 1500,
+          "ok": 0,
+          "errors": 1500,
+          "status": {
+            "0": 1500
+          },
+          "p50": 60002,
+          "p95": 60009,
+          "p99": 60013,
+          "max": 60018
+        },
+        "start_exam": {
+          "n": 1500,
+          "ok": 0,
+          "errors": 1500,
+          "status": {
+            "0": 1500
+          },
+          "p50": 60002,
+          "p95": 60009,
+          "p99": 60013,
+          "max": 60018
+        },
+        "storage_upload": {
+          "n": 1500,
+          "ok": 1483,
+          "errors": 17,
+          "status": {
+            "200": 1483,
+            "429": 17
+          },
+          "p50": 6081,
+          "p95": 10960,
+          "p99": 12696,
+          "max": 15180
+        },
+        "register_exam_page": {
+          "n": 1483,
+          "ok": 0,
+          "errors": 1483,
+          "status": {
+            "0": 1483
+          },
+          "p50": 60002,
+          "p95": 60009,
+          "p99": 60015,
+          "max": 60020
+        }
+      },
+      "sample_errors": [
+        "my_dashboard 0 AbortError: This operation was aborted",
+        "my_registration 0 AbortError: This operation was aborted",
+        "registration-status 0 AbortError: This operation was aborted",
+        "registration-order 0 AbortError: This operation was aborted",
+        "registration-order 401 {\"error\":\"NOT_AUTHENTICATED\"}",
+        "my_exam 0 AbortError: This operation was aborted"
+      ],
+      "window_utc": [
+        "2026-11-29T01:25:29.654Z",
+        "2026-11-29T01:32:51.920Z"
+      ]
+    },
+    {
+      "level": "2000 simultaneous users",
+      "wall_s": 447.3,
+      "throughput_rps": 35.1,
+      "peak_in_flight": 2000,
+      "all": {
+        "n": 15713,
+        "ok": 1749,
+        "errors": 13964,
+        "status": {
+          "0": 13922,
+          "200": 1749,
+          "429": 40,
+          "544": 2
+        },
+        "p50": 60002,
+        "p95": 60010,
+        "p99": 60017,
+        "max": 60077
+      },
+      "steps": {
+        "my_dashboard": {
+          "n": 2000,
+          "ok": 36,
+          "errors": 1964,
+          "status": {
+            "0": 1964,
+            "200": 36
+          },
+          "p50": 60003,
+          "p95": 60009,
+          "p99": 60013,
+          "max": 60019
+        },
+        "my_registration": {
+          "n": 2000,
+          "ok": 0,
+          "errors": 2000,
+          "status": {
+            "0": 2000
+          },
+          "p50": 60004,
+          "p95": 60017,
+          "p99": 60025,
+          "max": 60031
+        },
+        "registration-status": {
+          "n": 2000,
+          "ok": 0,
+          "errors": 2000,
+          "status": {
+            "0": 2000
+          },
+          "p50": 60002,
+          "p95": 60008,
+          "p99": 60012,
+          "max": 60019
+        },
+        "registration-order": {
+          "n": 2000,
+          "ok": 0,
+          "errors": 2000,
+          "status": {
+            "0": 2000
+          },
+          "p50": 60002,
+          "p95": 60007,
+          "p99": 60011,
+          "max": 60019
+        },
+        "my_exam": {
+          "n": 2000,
+          "ok": 0,
+          "errors": 2000,
+          "status": {
+            "0": 2000
+          },
+          "p50": 60002,
+          "p95": 60008,
+          "p99": 60013,
+          "max": 60017
+        },
+        "start_exam": {
+          "n": 2000,
+          "ok": 0,
+          "errors": 2000,
+          "status": {
+            "0": 2000
+          },
+          "p50": 60003,
+          "p95": 60011,
+          "p99": 60018,
+          "max": 60026
+        },
+        "storage_upload": {
+          "n": 2000,
+          "ok": 1713,
+          "errors": 287,
+          "status": {
+            "0": 245,
+            "200": 1713,
+            "429": 40,
+            "544": 2
+          },
+          "p50": 13723,
+          "p95": 18773,
+          "p99": 20266,
+          "max": 21778
+        },
+        "register_exam_page": {
+          "n": 1713,
+          "ok": 0,
+          "errors": 1713,
+          "status": {
+            "0": 1713
+          },
+          "p50": 60002,
+          "p95": 60008,
+          "p99": 60015,
+          "max": 60077
+        }
+      },
+      "sample_errors": [
+        "my_dashboard 0 TypeError: fetch failed",
+        "my_registration 0 TypeError: fetch failed",
+        "registration-status 0 TypeError: fetch failed",
+        "registration-order 0 TypeError: fetch failed",
+        "my_dashboard 0 AbortError: This operation was aborted",
+        "my_exam 0 TypeError: fetch failed"
+      ],
+      "window_utc": [
+        "2026-11-29T01:35:21.990Z",
+        "2026-11-29T01:42:49.343Z"
+      ]
+    }
+  ],
+  "cleanup_removed_files": 4524,
+  "finished": "2026-11-29T01:44:44.721Z"
+}
