@@ -187,3 +187,11 @@ without a documented replacement.
 4. Before ~1 lakh MAU: decide on spend cap OFF + budget for MAU, or plan option A/B in §8.
 
 _Nothing in this plan has been executed. Upgrades, purchases, Pro test projects and any production change wait for your approval._
+
+## 10. Update 29 Nov 2026 – registration launch readiness (1,000–2,000 members)
+Full report: `docs/REGISTRATION_LAUNCH_READINESS.md`. In short:
+- The built-in Supabase mailer (2 e-mails/hour) blocks registration – our first real sign-up test got `email rate limit exceeded`. **Custom SMTP is mandatory before any launch.**
+- Sign-up/sign-in is limited to **30 per 5 minutes per IP** by default – a college Wi-Fi shares one IP. Raise it for the launch window and turn on Turnstile.
+- Database side of registration: 500 and 1,000 at once processed with **0 duplicate IDs, 0 double payments**, but slowly on Free/Nano; 2,000 at once overloaded Nano.
+- Fixed: one open payment order per member (migration 0010, staging + branch).
+- Smallest realistic launch configuration: **Pro + Small (≈ ₹3,291/month incl. 18 % GST) with batches of ≤ 200** – to be confirmed by a Pro launch test.

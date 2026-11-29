@@ -45,6 +45,7 @@ const MESSAGES: Record<string, string> = {
   STATUS_CHECK_FAILED: 'We could not reach the payment gateway. Please try “Check payment status” again shortly.',
   REFERENCE_REQUIRED: 'Enter the payment reference (receipt or transaction number).',
   ORDER_FAILED: 'We could not start the payment. Please try again.',
+  ORDER_IN_PROGRESS: 'Your payment is being prepared in another tab or request. Please tap Pay again in a few seconds.',
   PAYMENT_VERIFICATION_FAILED: 'We could not verify this payment. If money was deducted, it will be reconciled automatically.',
 }
 

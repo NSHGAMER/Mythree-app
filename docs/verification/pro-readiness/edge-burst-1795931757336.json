@@ -1,0 +1,125 @@
+{
+  "started": "2026-11-29T05:51:08.426Z",
+  "sessions": 20,
+  "ramp_s": 2,
+  "results": [
+    {
+      "fn": "registration-status",
+      "n": 50,
+      "ok": 50,
+      "status": {
+        "200": 50
+      },
+      "p50": 4567,
+      "p95": 5902,
+      "p99": 5949,
+      "wall_s": 6.3,
+      "throughput_rps": 7.9,
+      "errors": []
+    },
+    {
+      "fn": "registration-status",
+      "n": 100,
+      "ok": 100,
+      "status": {
+        "200": 100
+      },
+      "p50": 161,
+      "p95": 568,
+      "p99": 687,
+      "wall_s": 2.1,
+      "throughput_rps": 47.8,
+      "errors": []
+    },
+    {
+      "fn": "registration-status",
+      "n": 200,
+      "ok": 200,
+      "status": {
+        "200": 200
+      },
+      "p50": 594,
+      "p95": 1552,
+      "p99": 1718,
+      "wall_s": 2.1,
+      "throughput_rps": 93.8,
+      "errors": []
+    },
+    {
+      "fn": "registration-status",
+      "n": 500,
+      "ok": 500,
+      "status": {
+        "200": 500
+      },
+      "p50": 10990,
+      "p95": 15591,
+      "p99": 16313,
+      "wall_s": 17.1,
+      "throughput_rps": 29.3,
+      "errors": []
+    },
+    {
+      "fn": "registration-order",
+      "n": 50,
+      "ok": 50,
+      "status": {
+        "503": 50
+      },
+      "p50": 3362,
+      "p95": 4091,
+      "p99": 4504,
+      "wall_s": 5.1,
+      "throughput_rps": 9.8,
+      "errors": []
+    },
+    {
+      "fn": "registration-order",
+      "n": 100,
+      "ok": 100,
+      "status": {
+        "503": 100
+      },
+      "p50": 133,
+      "p95": 590,
+      "p99": 735,
+      "wall_s": 2,
+      "throughput_rps": 49,
+      "errors": []
+    },
+    {
+      "fn": "registration-order",
+      "n": 200,
+      "ok": 200,
+      "status": {
+        "503": 200
+      },
+      "p50": 131,
+      "p95": 605,
+      "p99": 676,
+      "wall_s": 2.1,
+      "throughput_rps": 94.8,
+      "errors": []
+    },
+    {
+      "fn": "registration-order",
+      "n": 500,
+      "ok": 169,
+      "status": {
+        "0": 242,
+        "503": 203,
+        "546": 55
+      },
+      "p50": 89911,
+      "p95": 90008,
+      "p99": 90012,
+      "wall_s": 92,
+      "throughput_rps": 5.4,
+      "errors": [
+        "546 {\"code\":\"WORKER_RESOURCE_LIMIT\",\"message\":\"Function failed due to not having enough compute resources (please check logs",
+        "0 AbortError: This operation was aborted",
+        "503 "
+      ]
+    }
+  ]
+}

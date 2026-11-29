@@ -1,0 +1,230 @@
+{
+  "started": "2026-11-29T05:37:24.183Z",
+  "sessions": 16,
+  "ramp_s": 5,
+  "levels": [
+    {
+      "members": 500,
+      "seq_range": [
+        10000,
+        10499
+      ],
+      "signup": {
+        "label": "500 sign-ups at once",
+        "n": 500,
+        "ok": 455,
+        "status": {
+          "200": 455,
+          "409": 45
+        },
+        "p50": 21245,
+        "p95": 23044,
+        "p99": 23857,
+        "max": 24108,
+        "wall_s": 27.5,
+        "throughput_rps": 18.2,
+        "errors": [
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10000@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10002@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10004@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10005@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10007@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq"
+        ]
+      },
+      "duplicate_signup": {
+        "label": "100 duplicate sign-ups",
+        "n": 100,
+        "ok": 45,
+        "status": {
+          "200": 45,
+          "409": 55
+        },
+        "p50": 21098,
+        "p95": 23626,
+        "p99": 23922,
+        "max": 23922,
+        "wall_s": 27.5,
+        "throughput_rps": 3.6,
+        "errors": [
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10001@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10003@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10006@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10009@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-10010@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq"
+        ],
+        "rejected": 55
+      },
+      "payment": {
+        "label": "1000 payment confirmations (verify+webhook race)",
+        "n": 1000,
+        "ok": 1000,
+        "status": {
+          "200": 1000
+        },
+        "p50": 26881,
+        "p95": 29264,
+        "p99": 29568,
+        "max": 29722,
+        "wall_s": 32.6,
+        "throughput_rps": 30.7,
+        "errors": [],
+        "confirmed_first": 500,
+        "answered_already_paid": 500
+      },
+      "window_utc": "2026-11-29T05:38:24.302Z"
+    },
+    {
+      "members": 1000,
+      "seq_range": [
+        11500,
+        12499
+      ],
+      "signup": {
+        "label": "1000 sign-ups at once",
+        "n": 1000,
+        "ok": 949,
+        "status": {
+          "200": 949,
+          "409": 51
+        },
+        "p50": 25989,
+        "p95": 29234,
+        "p99": 29376,
+        "max": 29445,
+        "wall_s": 32.6,
+        "throughput_rps": 30.7,
+        "errors": [
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11501@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11502@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11503@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11505@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11508@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq"
+        ]
+      },
+      "duplicate_signup": {
+        "label": "100 duplicate sign-ups",
+        "n": 100,
+        "ok": 51,
+        "status": {
+          "200": 51,
+          "409": 49
+        },
+        "p50": 26804,
+        "p95": 29210,
+        "p99": 29398,
+        "max": 29398,
+        "wall_s": 32.6,
+        "throughput_rps": 3.1,
+        "errors": [
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11500@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11504@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11506@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11507@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-11509@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq"
+        ],
+        "rejected": 49
+      },
+      "payment": {
+        "label": "2000 payment confirmations (verify+webhook race)",
+        "n": 2000,
+        "ok": 928,
+        "status": {
+          "0": 1024,
+          "200": 928,
+          "503": 48
+        },
+        "p50": 114828,
+        "p95": 120008,
+        "p99": 120013,
+        "max": 120019,
+        "wall_s": 124.8,
+        "throughput_rps": 16,
+        "errors": [
+          "0 AbortError: This operation was aborted",
+          "0 TypeError: fetch failed",
+          "503 upstream connect error or disconnect/reset before headers. reset reason: connection termination"
+        ],
+        "confirmed_first": 711,
+        "answered_already_paid": 217
+      },
+      "window_utc": "2026-11-29T05:42:01.758Z"
+    },
+    {
+      "members": 2000,
+      "seq_range": [
+        13500,
+        15499
+      ],
+      "signup": {
+        "label": "2000 sign-ups at once",
+        "n": 2000,
+        "ok": 472,
+        "status": {
+          "0": 1524,
+          "200": 472,
+          "409": 4
+        },
+        "p50": 120002,
+        "p95": 120011,
+        "p99": 120016,
+        "max": 120025,
+        "wall_s": 124.9,
+        "throughput_rps": 16,
+        "errors": [
+          "0 AbortError: This operation was aborted",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-13513@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "0 TypeError: fetch failed",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-13523@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-13547@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq"
+        ]
+      },
+      "duplicate_signup": {
+        "label": "100 duplicate sign-ups",
+        "n": 100,
+        "ok": 25,
+        "status": {
+          "0": 72,
+          "200": 25,
+          "409": 3
+        },
+        "p50": 120002,
+        "p95": 120011,
+        "p99": 120021,
+        "max": 120021,
+        "wall_s": 124.9,
+        "throughput_rps": 0.8,
+        "errors": [
+          "0 AbortError: This operation was aborted",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-13505@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "0 TypeError: fetch failed",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-13544@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq",
+          "409 {\"code\":\"23505\",\"details\":\"Key (email)=(lt-reg-13558@mythree.test) already exists.\",\"hint\":null,\"message\":\"duplicate key value violates uniq"
+        ],
+        "rejected": 75
+      },
+      "payment": {
+        "label": "4000 payment confirmations (verify+webhook race)",
+        "n": 4000,
+        "ok": 0,
+        "status": {
+          "0": 2609,
+          "522": 1391
+        },
+        "p50": 10640,
+        "p95": 120013,
+        "p99": 120026,
+        "max": 120051,
+        "wall_s": 120.8,
+        "throughput_rps": 33.1,
+        "errors": [
+          "522 <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" l",
+          "0 TypeError: fetch failed",
+          "0 AbortError: This operation was aborted"
+        ],
+        "confirmed_first": 0,
+        "answered_already_paid": 0
+      },
+      "window_utc": "2026-11-29T05:47:07.424Z"
+    }
+  ]
+}

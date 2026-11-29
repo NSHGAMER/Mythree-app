@@ -54,8 +54,25 @@ Deno.serve(async (req) => {
     return json(req, { status: 'pending', order_id: row.razorpay_order_id, key_id: keyId, amount_paise: row.amount_paise, currency: 'INR', payment_id: row.id, prefill })
   }
   if (!row) {
+    // Only one open order per member is allowed (unique index, migration 0010). Retire open orders that can no longer be
+    // re-used (older than the re-use window, or for a different fee) – a late payment on them is still accepted by
+    // mark_registration_paid, so nothing is lost.
+    // (also rows left without a Razorpay order by an interrupted request more than 2 minutes ago)
+    const stuck = new Date(Date.now() - 120_000).toISOString()
+    await db.from('registration_payments').update({ status: 'failed', failure_reason: 'superseded', last_checked_at: new Date().toISOString() })
+      .eq('user_id', user.id).eq('status', 'created')
+      .or(`created_at.lt.${since},amount_paise.neq.${amountPaise},and(razorpay_order_id.is.null,created_at.lt.${stuck})`)
     const ins = await db.from('registration_payments').insert({ user_id: user.id, amount_paise: amountPaise, idempotency_key: idem, payer_name: p.full_name, payer_email: p.email })
       .select('id, amount_paise, razorpay_order_id').single()
+    if (ins.error?.code === '23505') {
+      // Another tab/request created the open order a moment ago: hand back that order instead of making a second one.
+      const { data: other } = await db.from('registration_payments').select('id, razorpay_order_id, amount_paise')
+        .eq('user_id', user.id).eq('status', 'created').maybeSingle()
+      if (other?.razorpay_order_id) {
+        return json(req, { status: 'pending', order_id: other.razorpay_order_id, key_id: keyId, amount_paise: other.amount_paise, currency: 'INR', payment_id: other.id, prefill })
+      }
+      return fail(req, 'ORDER_IN_PROGRESS', 409) // the other request is still talking to Razorpay – the app retries shortly
+    }
     if (ins.error || !ins.data) {
       log('reg_order_insert_failed', { error: ins.error?.message })
       return fail(req, 'ORDER_FAILED', 500)
