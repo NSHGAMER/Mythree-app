@@ -1,4 +1,4 @@
-# Production rollout steps – migrations 0005–0010, functions, admin account
+# Production rollout steps – migrations 0005–0011, functions, admin account
 
 _29 Nov 2026 · **to be executed only after your explicit approval** · production project `mythree` (yflxqluyvueftocfzqzm)_
 
@@ -38,6 +38,7 @@ Check: sign in → you land on `/admin`. Keep at least **two** admins (one spare
 | 5 | `20261127000008_performance_jobs.sql` | extensions pg_cron/pg_net/pgmq, Vault secret |
 | 6 | `20261127000009_english_name_uid.sql` | existing confirmed members receive their member ID |
 | 7 | `20261129000010_one_open_registration_order.sql` | one open payment order per member |
+| 7b | `20261129000011_recovery_and_storage.sql` | lock time-outs, 15-page cap, storage settings |
 | 8 | `select public.schedule_mythree_jobs('https://yflxqluyvueftocfzqzm.supabase.co/functions/v1');` | 4 cron jobs |
 
 How: paste each file into the production **SQL editor**, in order, one at a time, and check each succeeds before the next.
@@ -70,6 +71,6 @@ See `docs/VERCEL_HOBBY_ASSESSMENT.md` before charging fees on Hobby.
 
 ## 7. Rollback
 - **Frontend:** Vercel → Deployments → previous production deployment → *Instant Rollback*.
-- **Database, before any real payment:** run `supabase/rollback/20261129000010.down.sql`, then `…0009`, `…0008`, `…0007`, `…0006`, `…0005`.
+- **Database, before any real payment:** run `supabase/rollback/20261129000011.down.sql`, `…0010`, then `…0009`, `…0008`, `…0007`, `…0006`, `…0005`.
   These were rehearsed on staging. They delete the new tables' data, and the phone-uniqueness restore fails if members share phones.
 - **After real payments: never run the rollback scripts.** Fix forward; restore from the backup only as a last resort.
