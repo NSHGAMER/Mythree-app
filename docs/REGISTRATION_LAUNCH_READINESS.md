@@ -3,6 +3,8 @@
 _29 Nov 2026 · tests on the free staging project `mythree-staging` only · production untouched · nothing purchased, upgraded, merged or deployed to production_
 
 ## 0. Verdict
+> **Superseded schedule (29 Nov 2026, later the same day):** the batch sizes and Auth limits in this report were not consistent with each other. The single binding launch schedule is in `docs/LAUNCH_PLAN_BUDGET.md` §4: **waves of 150 members, each wave spread over 5 minutes, one wave every 10 minutes**, sign-up limit 200 per 5 min per IP, `/token` 500 per 5 min, e-mails 1,200 per hour.
+
 **2,000 simultaneous registrations are NOT yet supported, and the complete registration flow has not been tested end to end.**
 Three blockers sit in front of the database, and **all three are settings, not code**:
 1. **E-mail:** Supabase's built-in mailer sends **2 e-mails per hour**, and only to the project's own team. Our very first test sign-up
@@ -13,7 +15,7 @@ Three blockers sit in front of the database, and **all three are settings, not c
 3. **Compute:** on the free Nano server, the database side of registration stays **100 % correct** under load, but it is slow at 500–1,000 at once and
    overloaded at 2,000 at once. Pro sizes could not be measured, because creating a paid test project needs your approval.
 
-With **custom SMTP, raised Auth limits, Turnstile, and registration in controlled batches of ≤ 200 at a time**, a 2,000-member launch is
+With **custom SMTP, raised Auth limits, Turnstile, and registration in controlled waves of 150 (see LAUNCH_PLAN_BUDGET.md §4)**, a 2,000-member launch is
 realistic on **Pro + Small**. This must be confirmed by the Pro launch test in §8 before launch.
 
 ## 1. Can the registration flow handle 2,000 members arriving together?
@@ -48,7 +50,7 @@ The real limits are e-mail and per-IP Auth limits.
 A college Wi-Fi or a mobile operator's shared IP puts hundreds of students in one bucket. We measured it: after ~30 sign-ins in a test
 window the next sign-ins got HTTP 429. The app shows "Too many requests. Please wait a little and try again." and keeps the
 registration form (draft saved), so nothing is lost, but members are blocked for minutes.
-**For launch:** sign-up/sign-in limit **300–500 per 5 min**, `/token` **1,000 per 5 min**, e-mails per hour ≥ your expected sign-ups per hour,
+**For launch:** see the binding values in `docs/LAUNCH_PLAN_BUDGET.md` §4 (sign-up 200 per 5 min, `/token` 500 per 5 min, e-mails 1,200 per hour),
 and switch on **Turnstile** (already built, off until a key is added) so the higher limits are not abused. Restore stricter limits after launch.
 
 ## 3. Can the schema and queries handle the burst?
@@ -80,7 +82,7 @@ Up to **~200 calls within 2 seconds: yes** (p95 ≤ 1.6 s once warm). At **500 w
 `WORKER_RESOURCE_LIMIT` and time-outs. Each call also does an Auth lookup and 3–6 Data API calls, which multiply the load on the database server.
 Improvements before launch (not yet made): verify the JWT locally instead of calling Auth, and merge the 3–6 reads into one RPC.
 The first calls after idle take **3–5 s** (cold start), so warm the functions before a launch wave.
-Batches of ≤ 200 per minute stay well inside the measured safe range.
+The launch schedule (150 members spread over 5 minutes) means < 1 Edge Function call per second – far inside the measured safe range of ~200 calls within 2 seconds.
 
 ## 6. Which compute size is needed – evidence, not assumption
 | Evidence (all on Free/Nano: 0.5 GB RAM, shared CPU) | Meaning |
@@ -91,7 +93,7 @@ Batches of ≤ 200 per minute stay well inside the measured safe range.
 | Connections ≤ 41/60, 0 lock waits | connection limits are not the constraint at this scale |
 
 Supabase Pro sizes: **Micro** 1 GB, **Small** 2 GB, **Medium** 4 GB (all shared CPU), **Large** 8 GB with 2 dedicated vCPUs.
-- **With batching** (≤ 200 registrations per wave, waves a few minutes apart, total 2,000 in about 30–60 minutes): the measured Nano numbers
+- **With batching** (the launch schedule: 150 per wave over 5 minutes, a wave every 10 minutes, 2,000 in about 2 h 20 min): the measured Nano numbers
   already cover each wave, so **Pro + Small is the smallest realistic configuration**. Small is chosen over Micro for headroom against
   Auth password hashing and the Edge Functions.
 - **Without batching** (2,000 genuinely at the same second): unproven. Test **Medium**, then **Large**, in the Pro launch test (§8).
@@ -147,7 +149,7 @@ several load-generator machines; waves of 200/500/1,000/2,000 sign-ups through t
 ## 10. Is a registration queue / controlled batches necessary?
 **Controlled batches: yes for launch day. A server-side queue: not needed at 2,000.**
 - Batches are what make the per-IP limit, the e-mail limit and the shared CPU all comfortable: e.g. one college or class at a time,
-  ≤ 200 per wave, 5–10 minutes apart, each with a coordinator on site.
+  150 per wave spread over 5 minutes, one wave every 10 minutes (see `docs/LAUNCH_PLAN_BUDGET.md` §4), each with a coordinator on site.
 - No new software is required: announce slots, share the link per slot, and raise the Auth limits for the launch window.
 - A full "waiting room" queue (tokens issued, members admitted in turn) would add complexity and failure points. It is worth building
   only if registrations must open to everyone at one instant, or for lakhs of members.
