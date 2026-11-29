@@ -1,0 +1,141 @@
+2026-11-29T09:27:56.325Z wave 1 released (150 members over 5 min)
+{"wave":1,"members":150,"fully_activated":149,"login_429_retries":0,"finished_utc":"2026-11-29T09:33:19.856Z"}
+2026-11-29T09:37:56.312Z wave 2 released (150 members over 5 min)
+{"wave":2,"members":150,"fully_activated":149,"login_429_retries":0,"finished_utc":"2026-11-29T09:43:43.345Z"}
+2026-11-29T09:47:56.317Z wave 3 released (150 members over 5 min)
+{"wave":3,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T09:53:28.426Z"}
+2026-11-29T09:57:56.365Z wave 4 released (150 members over 5 min)
+{"wave":4,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T10:03:20.406Z"}
+2026-11-29T10:07:56.437Z wave 5 released (150 members over 5 min)
+{"wave":5,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T10:13:20.994Z"}
+2026-11-29T10:17:56.428Z wave 6 released (150 members over 5 min)
+{"wave":6,"members":150,"fully_activated":148,"login_429_retries":0,"finished_utc":"2026-11-29T10:24:06.168Z"}
+2026-11-29T10:27:56.404Z wave 7 released (150 members over 5 min)
+{"wave":7,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T10:33:21.012Z"}
+2026-11-29T10:37:56.379Z wave 8 released (150 members over 5 min)
+{"wave":8,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T10:43:30.579Z"}
+2026-11-29T10:47:56.376Z wave 9 released (150 members over 5 min)
+{"wave":9,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T10:53:20.901Z"}
+2026-11-29T10:57:56.363Z wave 10 released (150 members over 5 min)
+{"wave":10,"members":150,"fully_activated":83,"login_429_retries":0,"finished_utc":"2026-11-29T11:05:09.791Z"}
+2026-11-29T11:07:56.364Z wave 11 released (150 members over 5 min)
+{"wave":11,"members":150,"fully_activated":146,"login_429_retries":0,"finished_utc":"2026-11-29T11:15:01.194Z"}
+2026-11-29T11:17:56.346Z wave 12 released (150 members over 5 min)
+{"wave":12,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T11:23:31.955Z"}
+2026-11-29T11:27:56.344Z wave 13 released (150 members over 5 min)
+{"wave":13,"members":150,"fully_activated":150,"login_429_retries":0,"finished_utc":"2026-11-29T11:33:19.842Z"}
+2026-11-29T11:37:56.341Z wave 14 released (150 members over 5 min)
+{"wave":14,"members":150,"fully_activated":148,"login_429_retries":0,"finished_utc":"2026-11-29T11:44:18.617Z"}
+{
+  "started_utc": "2026-11-29T09:27:56.310Z",
+  "finished_utc": "2026-11-29T11:44:18.628Z",
+  "waves": 14,
+  "wave_size": 150,
+  "members": 2100,
+  "fully_activated": 2023,
+  "confirmed_exactly_once": 2077,
+  "duplicate_member_ids": 0,
+  "login_429_retries_total": 0,
+  "members_needing_login_retry": 0,
+  "waves_detail": [
+    {
+      "wave": 1,
+      "members": 150,
+      "fully_activated": 149,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T09:33:19.856Z"
+    },
+    {
+      "wave": 2,
+      "members": 150,
+      "fully_activated": 149,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T09:43:43.345Z"
+    },
+    {
+      "wave": 3,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T09:53:28.426Z"
+    },
+    {
+      "wave": 4,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:03:20.406Z"
+    },
+    {
+      "wave": 5,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:13:20.994Z"
+    },
+    {
+      "wave": 6,
+      "members": 150,
+      "fully_activated": 148,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:24:06.168Z"
+    },
+    {
+      "wave": 7,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:33:21.012Z"
+    },
+    {
+      "wave": 8,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:43:30.579Z"
+    },
+    {
+      "wave": 9,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:53:20.901Z"
+    },
+    {
+      "wave": 10,
+      "members": 150,
+      "fully_activated": 83,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:05:09.791Z"
+    },
+    {
+      "wave": 11,
+      "members": 150,
+      "fully_activated": 146,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:15:01.194Z"
+    },
+    {
+      "wave": 12,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:23:31.955Z"
+    },
+    {
+      "wave": 13,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:33:19.842Z"
+    },
+    {
+      "wave": 14,
+      "members": 150,
+      "fully_activated": 148,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:44:18.617Z"
+    }
+  ]
+}
+saved loadtest/results/wave-simulation-1795952658631.json

@@ -1,0 +1,266 @@
+{
+  "started_utc": "2026-11-29T09:27:56.310Z",
+  "finished_utc": "2026-11-29T11:44:18.628Z",
+  "waves": 14,
+  "wave_size": 150,
+  "members": 2100,
+  "fully_activated": 2023,
+  "confirmed_exactly_once": 2077,
+  "duplicate_member_ids": 0,
+  "login_429_retries_total": 0,
+  "members_needing_login_retry": 0,
+  "waves_detail": [
+    {
+      "wave": 1,
+      "members": 150,
+      "fully_activated": 149,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T09:33:19.856Z"
+    },
+    {
+      "wave": 2,
+      "members": 150,
+      "fully_activated": 149,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T09:43:43.345Z"
+    },
+    {
+      "wave": 3,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T09:53:28.426Z"
+    },
+    {
+      "wave": 4,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:03:20.406Z"
+    },
+    {
+      "wave": 5,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:13:20.994Z"
+    },
+    {
+      "wave": 6,
+      "members": 150,
+      "fully_activated": 148,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:24:06.168Z"
+    },
+    {
+      "wave": 7,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:33:21.012Z"
+    },
+    {
+      "wave": 8,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:43:30.579Z"
+    },
+    {
+      "wave": 9,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T10:53:20.901Z"
+    },
+    {
+      "wave": 10,
+      "members": 150,
+      "fully_activated": 83,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:05:09.791Z"
+    },
+    {
+      "wave": 11,
+      "members": 150,
+      "fully_activated": 146,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:15:01.194Z"
+    },
+    {
+      "wave": 12,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:23:31.955Z"
+    },
+    {
+      "wave": 13,
+      "members": 150,
+      "fully_activated": 150,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:33:19.842Z"
+    },
+    {
+      "wave": 14,
+      "members": 150,
+      "fully_activated": 148,
+      "login_429_retries": 0,
+      "finished_utc": "2026-11-29T11:44:18.617Z"
+    }
+  ],
+  "steps": {
+    "signup": {
+      "n": 2100,
+      "ok": 2097,
+      "status": {
+        "0": 2,
+        "200": 2097,
+        "500": 1
+      },
+      "p50": 62,
+      "p95": 4446,
+      "p99": 22823,
+      "max": 60016,
+      "errors": [
+        "500 {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}",
+        "0 TimeoutError: The operation was aborted due to timeout"
+      ]
+    },
+    "login": {
+      "n": 2097,
+      "ok": 2090,
+      "status": {
+        "200": 2090,
+        "504": 7
+      },
+      "p50": 146,
+      "p95": 1841,
+      "p99": 30873,
+      "max": 57645,
+      "errors": [
+        "504 upstream request timeout"
+      ]
+    },
+    "my_registration": {
+      "n": 2090,
+      "ok": 2081,
+      "status": {
+        "0": 9,
+        "200": 2081
+      },
+      "p50": 59,
+      "p95": 4421,
+      "p99": 54346,
+      "max": 60011,
+      "errors": [
+        "0 TimeoutError: The operation was aborted due to timeout"
+      ]
+    },
+    "registration_status_before": {
+      "n": 2081,
+      "ok": 2051,
+      "status": {
+        "0": 19,
+        "200": 2051,
+        "401": 10,
+        "503": 1
+      },
+      "p50": 143,
+      "p95": 4251,
+      "p99": 59041,
+      "max": 60026,
+      "errors": [
+        "503 ",
+        "0 TimeoutError: The operation was aborted due to timeout",
+        "401 {\"error\":\"NOT_AUTHENTICATED\"}"
+      ]
+    },
+    "registration_order": {
+      "n": 2081,
+      "ok": 2057,
+      "status": {
+        "0": 17,
+        "401": 7,
+        "503": 2057
+      },
+      "p50": 127,
+      "p95": 9392,
+      "p99": 55605,
+      "max": 60018,
+      "errors": [
+        "0 TimeoutError: The operation was aborted due to timeout",
+        "401 {\"error\":\"NOT_AUTHENTICATED\"}"
+      ]
+    },
+    "payment_webhook": {
+      "n": 2081,
+      "ok": 2073,
+      "status": {
+        "0": 1,
+        "200": 2073,
+        "500": 7
+      },
+      "p50": 63,
+      "p95": 4237,
+      "p99": 23293,
+      "max": 60002,
+      "errors": [
+        "500 {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}",
+        "0 TimeoutError: The operation was aborted due to timeout"
+      ]
+    },
+    "payment_verify": {
+      "n": 2081,
+      "ok": 2074,
+      "status": {
+        "0": 1,
+        "200": 2074,
+        "500": 6
+      },
+      "p50": 64,
+      "p95": 4218,
+      "p99": 24233,
+      "max": 60002,
+      "errors": [
+        "500 {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}",
+        "0 TimeoutError: The operation was aborted due to timeout"
+      ]
+    },
+    "registration_status_after": {
+      "n": 2081,
+      "ok": 2073,
+      "status": {
+        "0": 3,
+        "200": 2076,
+        "401": 2
+      },
+      "p50": 116,
+      "p95": 2300,
+      "p99": 19818,
+      "max": 60004,
+      "errors": [
+        "0 TimeoutError: The operation was aborted due to timeout",
+        "401 {\"error\":\"NOT_AUTHENTICATED\"}",
+        "200 {\"status\":\"pending\",\"gateway\":\"not_configured\"}"
+      ]
+    },
+    "my_dashboard": {
+      "n": 2081,
+      "ok": 2077,
+      "status": {
+        "0": 1,
+        "200": 2077,
+        "500": 3
+      },
+      "p50": 62,
+      "p95": 2229,
+      "p99": 21667,
+      "max": 60010,
+      "errors": [
+        "500 {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}",
+        "0 TimeoutError: The operation was aborted due to timeout"
+      ]
+    }
+  }
+}
