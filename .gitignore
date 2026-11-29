@@ -41,3 +41,4 @@ Thumbs.db
 
 # test evidence is committed on purpose (contains no secrets)
 !docs/verification/*.log
+!docs/verification/**/*.log
