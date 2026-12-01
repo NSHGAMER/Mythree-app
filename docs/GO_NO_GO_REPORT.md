@@ -1,5 +1,29 @@
 # Go / No-go – Mythree registration launch (Supabase Free + custom SMTP + Turnstile + waves)
 
+_Updated 1 Dec 2026 · branch `feature/professor-requirements` · staging only · production, billing, `main`, domain and deployments unchanged_
+
+## Decision on 1 Dec 2026: **still NO-GO.**
+The complete real flow (sign-up e-mail → confirmation → Razorpay test payment → member ID → recovery) has **not** run yet, and the real
+backup/restore drill is blocked. New features (learning materials, programme management) are built and tested on staging and are **not** blockers.
+
+| Item | 1 Dec status | Evidence |
+|---|---|---|
+| Chapter learning materials | ✅ built, staging tested | `docs/CHAPTER_LEARNING_MATERIALS.md` |
+| Programme management | ✅ built, staging tested; ₹151 and Guru Dakshina unchanged | `docs/PROGRAMME_MANAGEMENT.md` |
+| Regression | ✅ unit 113/113, DB 60/60, screen 108 passed + 1 flaky (passes 3/3 alone), lint 0 errors, build OK | `docs/verification/*.log` |
+| Rollbacks 0012/0013 | ✅ rehearsed on staging (aborted transaction) | `docs/PRODUCTION_ROLLOUT.md` §8 |
+| Invalid webhook signature | ✅ 401 on staging | `docs/RAZORPAY_TEST_MODE.md` §8 T6 |
+| E-mail (staging) | ⛔ owner: Gmail SMTP with a separate test Gmail (recommended) or SMTP2GO | `docs/SMTP_SETUP.md` §6 |
+| Razorpay test checkout (T1–T5, T7–T9) | ⛔ owner: test keys + webhook secret on staging | `docs/RAZORPAY_TEST_MODE.md` §2–3, §8 |
+| Auth limits + Turnstile (staging) | ⛔ owner: record current values, enable Turnstile, then raise limits | `docs/TURNSTILE_SETUP.md` (last section) |
+| Real pg_dump restore drill | ⛔ owner: `STAGING_DB_URL` secret; run 46553686188 stopped at *Check secret* | `docs/BACKUP_RESTORE.md` |
+| Production admin + 0005–0013 rollout | 📄 instructions ready, nothing run | `docs/PRODUCTION_ROLLOUT.md` |
+
+Costs (INR): nothing new this round – ₹0. The staging e-mail option recommended above is ₹0. For launch see §5/§6 below and `docs/LAUNCH_PLAN_BUDGET.md`.
+
+---
+_Report of 29 Nov 2026 follows (still valid)._
+
 _29 Nov 2026, ~18:30 UTC · branch `feature/professor-requirements` · staging only · production, billing, `main` and deployments unchanged_
 
 ## Decision: **NO-GO (not yet).**
