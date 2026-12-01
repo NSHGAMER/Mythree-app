@@ -3,7 +3,13 @@
 _1 Dec 2026 · everything is on **staging** unless it says otherwise · never paste a password, key, secret or connection string into chat_
 
 ## Before the demonstration
-### 1. Create your staging administrator login (5 minutes) – required
+### 1. Staging administrator login – ✅ DONE (1 Dec 2026)
+You created `subramanyaharithas33@gmail.com` in the dashboard (03:22 UTC). Because the allow-list held a different spelling, the sign-up
+trigger made it an unpaid member. I then applied the documented staging process for an existing account: allow-list corrected (old entry
+removed), role → admin, registration → confirmed, member ID SUBR0000, audit-log entry written. No other account was created.
+Verified as your user inside the database: all admin functions allowed; the same calls as a normal member → FORBIDDEN.
+
+_Original instructions, kept for reference:_
 **What I found and did:** your e-mail had **no** Mythree login on staging (being a collaborator on the Supabase project does not create one;
 staging had 307 logins, all `@mythree.test` test accounts). I did **not** create an account or a password. I added your e-mail to staging's
 admin allow-list (`public.admin_allowlist`), which is how Mythree makes admins: when a login with an allow-listed e-mail is created, the

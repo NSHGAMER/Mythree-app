@@ -8,8 +8,9 @@ _Prepared 1 Dec 2026 · everything below runs on **staging** with synthetic data
    ```powershell
    Get-Content .env.staging | ForEach-Object { if ($_ -match '^(\w+)=(.*)$') { Set-Item "env:$($matches[1])" $matches[2] } }; $env:VITE_SUPABASE_URL=$env:SUPABASE_URL; $env:VITE_SUPABASE_PUBLISHABLE_KEY=$env:SUPABASE_KEY; npm run build; npx vite preview --port 4173 --host 127.0.0.1
    ```
-   Open **http://localhost:4173** (a laptop connected to the projector).
-2. **Administrator login:** your own staging admin account (`REMAINING_OWNER_ACTIONS.md` #1). Use a private browser window.
+   Leave that PowerShell window open – the site runs only while it is open. When it shows `http://127.0.0.1:4173/`, open
+   **http://localhost:4173/login** (or http://127.0.0.1:4173/login). "ERR_CONNECTION_REFUSED" means the command is not running.
+2. **Administrator login:** your own staging admin account `subramanyaharithas33@gmail.com` (admin since 1 Dec 2026, member ID SUBR0000). Use a private browser window.
 3. **Member login (for the member-side steps):** the demonstration rule says no new member accounts. The safe option is an **existing
    synthetic staging test member**: `loadtest+1@mythree.test` (member ID LOAD0001, all 12 chapters done, 1,800 XP, 8 badges),
    `loadtest+7@mythree.test` (LOAD0007, online final exam approved, not started) and `pending+2@mythree.test` (not yet paid).
