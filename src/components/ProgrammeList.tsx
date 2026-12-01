@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, GraduationCap, IndianRupee, RefreshCw } from 'lucide-react'
+import { GraduationCap, Lock, RefreshCw } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAsync } from '../hooks/useAsync'
@@ -9,9 +9,10 @@ import { Button, buttonClass, Card, Pill, SkeletonCards } from './ui'
 
 export const bannerUrl = (path: string | null) => (path ? supabase.storage.from('programme-banners').getPublicUrl(path).data.publicUrl : null)
 
+/** The fee exactly as stored for the programme (membership programmes show the live ₹151 setting). Display only. */
 export function feeLabel(p: Pick<PublicProgramme, 'fee_mode' | 'fee'>) {
   if (p.fee_mode === 'free' || p.fee <= 0) return 'Free'
-  return `₹${p.fee.toLocaleString('en-IN')}${p.fee_mode === 'membership' ? ' one-time registration' : ''}`
+  return `₹${p.fee.toLocaleString('en-IN')}`
 }
 
 /** How often an open Programme page re-reads the list while visible (admin changes appear without a reload). */
@@ -27,11 +28,13 @@ export function ProgrammeList() {
 
   useEffect(() => {
     const refresh = () => { if (document.visibilityState === 'visible') reload() }
-    window.addEventListener('focus', refresh)
+    // returning to the window always refreshes; the timer and tab switches only while the page is visible
+    const onFocus = () => reload()
+    window.addEventListener('focus', onFocus)
     document.addEventListener('visibilitychange', refresh)
     const timer = window.setInterval(refresh, PROGRAMME_REFRESH_MS)
     return () => {
-      window.removeEventListener('focus', refresh)
+      window.removeEventListener('focus', onFocus)
       document.removeEventListener('visibilitychange', refresh)
       window.clearInterval(timer)
     }
@@ -59,43 +62,60 @@ export function ProgrammeList() {
           </div>
         </Card>
       ) : (
-        <div className={`mt-6 grid gap-5 ${data.length > 1 ? 'md:grid-cols-2' : ''}`}>
-          {data.map((p) => {
-            const img = bannerUrl(p.banner_path)
-            return (
-              <Card key={p.id} className="flex flex-col overflow-hidden" data-testid="programme-card">
-                {img && <img src={img} alt="" className="h-40 w-full object-cover" loading="lazy" />}
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h3 className="text-2xl text-ink">{p.name}</h3>
-                    {p.registration_open ? <Pill tone="success">Registration open</Pill> : <Pill tone="neutral">Registration closed</Pill>}
-                  </div>
-                  <p className="mt-2 text-ink-2">{p.short_description}</p>
-                  <dl className="mt-4 grid gap-2 text-sm text-ink-2 sm:grid-cols-2">
-                    <div className="flex items-center gap-2"><IndianRupee className="size-4 shrink-0 text-gold-ink" /><dt className="sr-only">Registration fee</dt><dd><strong className="text-ink">{feeLabel(p)}</strong></dd></div>
-                    {p.duration_days && <div className="flex items-center gap-2"><CalendarDays className="size-4 shrink-0 text-maroon" /><dt className="sr-only">Duration</dt><dd>{p.duration_days} days{p.duration_note ? ` · ${p.duration_note}` : ''}</dd></div>}
-                  </dl>
-                  {p.highlights.length > 0 && (
-                    <ul className="mt-4 space-y-1.5">
-                      {p.highlights.map((h) => <li key={h} className="flex gap-2 text-sm text-ink-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" /> {h}</li>)}
-                    </ul>
-                  )}
-                  {p.description && <p className="mt-4 text-sm text-ink-3">{p.description}</p>}
-                  <div className="mt-auto pt-6">
-                    {!p.registration_open ? (
-                      <span className={buttonClass('outline', 'md', 'pointer-events-none opacity-60')} aria-disabled="true">Registration closed</span>
-                    ) : p.fee_mode === 'separate' ? (
-                      <Link to="/contact" className={buttonClass('outline')}>Ask about registration</Link>
-                    ) : (
-                      <Link to="/register" className={buttonClass('primary')}>Register now</Link>
-                    )}
-                  </div>
-                </div>
-              </Card>
-            )
-          })}
+        <div className={`mt-6 grid gap-6 ${data.length > 1 ? 'md:grid-cols-2' : 'mx-auto max-w-xl'} ${data.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+          {data.map((p) => <ProgrammeCard key={p.id} p={p} />)}
         </div>
       )}
     </section>
+  )
+}
+
+/**
+ * One programme, in three parts (owner's sketch, 1 Dec 2026): name at the top · bordered box with the description and the fee ·
+ * full-width button at the bottom. The button only uses approved workflows:
+ *  - membership programme, registration open → the normal Mythree registration (₹151) at /register
+ *  - separate-fee programme → no online programme registration exists (fees are display-only), so it opens the contact page
+ *  - registration closed → a disabled button that says so
+ */
+export function ProgrammeCard({ p }: { p: PublicProgramme }) {
+  const img = bannerUrl(p.banner_path)
+  const full = 'w-full whitespace-normal text-center'
+  return (
+    <Card as="article" className="flex h-full flex-col overflow-hidden border-gold/40 p-0" data-testid="programme-card" aria-labelledby={`programme-${p.id}`}>
+      {img && <img src={img} alt="" className="h-36 w-full object-cover" loading="lazy" />}
+
+      {/* 1 · programme name */}
+      <header className="border-b border-gold/30 px-6 pb-4 pt-6 text-center">
+        <h3 id={`programme-${p.id}`} className="text-2xl leading-snug text-ink [overflow-wrap:anywhere]">{p.name}</h3>
+        <div className="mt-3 flex justify-center">
+          {p.registration_open ? <Pill tone="success">Registration open</Pill> : <Pill tone="neutral"><Lock className="mr-1 inline size-3.5 align-[-2px]" />Registration closed</Pill>}
+        </div>
+      </header>
+
+      {/* 2 · description + fee in one bordered box */}
+      <div className="flex flex-1 flex-col px-6 py-5">
+        <div className="flex flex-1 flex-col rounded-2xl border border-gold/45 bg-surface-2/40 p-5" data-testid="programme-details">
+          <p className="flex-1 text-[0.95rem] leading-relaxed text-ink-2 [overflow-wrap:anywhere]">{p.short_description}</p>
+          <div className="mt-5 border-t border-gold/25 pt-4 text-center">
+            <p className="text-lg text-ink" data-testid="programme-fee">
+              <span className="font-semibold">Registration Fee:</span> <strong className="text-gold-ink">{feeLabel(p)}</strong>
+            </p>
+            {p.fee_mode === 'membership' && p.fee > 0 && <p className="mt-1 text-xs text-ink-3">one-time Mythree membership fee</p>}
+            {p.fee_mode === 'separate' && <p className="mt-1 text-xs text-ink-3">shown for information – not collected online</p>}
+          </div>
+        </div>
+      </div>
+
+      {/* 3 · register button */}
+      <div className="px-6 pb-6">
+        {!p.registration_open ? (
+          <span className={buttonClass('outline', 'lg', `${full} pointer-events-none opacity-60`)} aria-disabled="true">Registration closed</span>
+        ) : p.fee_mode === 'separate' ? (
+          <Link to="/contact" className={buttonClass('outline', 'lg', `${full} border-gold/60`)}>Enquire to register</Link>
+        ) : (
+          <Link to="/register" className={buttonClass('primary', 'lg', full)}>Register</Link>
+        )}
+      </div>
+    </Card>
   )
 }

@@ -4,6 +4,6 @@
 
  Test Files  13 passed (13)
       Tests  116 passed (116)
-   Start at  09:24:13
-   Duration  8.01s (environment 72%, setup 14%, tests 8%, import 4%, transform 1%, worker 1%)
+   Start at  09:55:11
+   Duration  8.04s (environment 73%, setup 15%, tests 7%, import 4%, transform 1%, worker 1%)
 

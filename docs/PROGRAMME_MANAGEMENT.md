@@ -56,3 +56,17 @@ This changes live payment behaviour, so it needs your approval and Razorpay test
 
 ## 6. Rollback
 `supabase/rollback/20261201000013.down.sql` (run before 0012's rollback). The frontend handles an empty or missing list by not showing the section.
+
+## 7. Public card layout (owner's sketch, 1 Dec 2026)
+Each published programme is its own card with three parts: **(1)** the programme name, centred, with the open/closed status, separated by a
+gold line; **(2)** a bordered inner box with the short description and `Registration Fee: ₹…` (from the programme record; membership
+programmes show the live ₹151 setting); **(3)** a full-width button at the bottom. One column on phones, two from tablet width, three when
+there are three or more programmes. Long names and descriptions wrap inside the card. The banner image (if any) sits above the name;
+highlights, duration and the detailed description are kept in the database and in Programme Management but are not shown on the card.
+
+**Button behaviour (approved flows only):**
+| Programme | Button |
+|---|---|
+| Membership fee, registration open | **Register** → the existing Mythree registration (`/register`, ₹151 membership) |
+| Separate programme fee, registration open | **Enquire to register** → Contact page. There is **no approved online programme-registration workflow** (fees are display-only); see §4 for the proposal |
+| Registration closed | disabled **Registration closed** |

@@ -88,18 +88,38 @@ test.describe('Programme page – follows Programme Management', () => {
 
   test('published programmes from the database, with fee and registration status, on every screen size', async ({ page }) => {
     await prepare(page)
-    await page.goto('/programme')
     const main = page.getByTestId('programme-card').filter({ hasText: 'Sanskrit Learning Programme' })
-    await expect(main).toBeVisible({ timeout: 15000 })
-    await expect(main.getByText('₹151 one-time registration')).toBeVisible()
-    await expect(main.getByText('Registration open')).toBeVisible()
     const demo = page.getByTestId('programme-card').filter({ hasText: DEMO_NAME })
-    await expect(demo).toBeVisible()
-    await expect(demo.getByText('₹251')).toBeVisible()
-    await expect(demo.getByText('Registration closed').first()).toBeVisible()
-    // the cards are exactly the published rows – nothing hard-coded
-    const published = (await admin.from('programmes').select('name').eq('status', 'published')).data!.map((p) => p.name)
-    await expect(page.getByTestId('programme-card')).toHaveCount(published.length)
+    // The desktop run of the next test edits the demo programme for a few seconds; re-check until the page and the
+    // database agree (the demo is in its normal state again) instead of failing on that shared moment.
+    await expect(async () => {
+      await page.goto('/programme')
+      await expect(main).toBeVisible({ timeout: 10000 })
+      await expect(main.getByTestId('programme-fee')).toHaveText('Registration Fee: ₹151', { timeout: 2000 })
+      await expect(main.getByText('Registration open')).toBeVisible({ timeout: 2000 })
+      await expect(demo).toBeVisible({ timeout: 2000 })
+      await expect(demo.getByTestId('programme-fee')).toHaveText('Registration Fee: ₹251', { timeout: 2000 })
+      await expect(demo.getByText('Registration closed')).toHaveCount(2, { timeout: 2000 }) // status pill + disabled button
+      // the cards are exactly the published rows – nothing hard-coded
+      const published = (await admin.from('programmes').select('name').eq('status', 'published')).data!.map((p) => p.name)
+      await expect(page.getByTestId('programme-card')).toHaveCount(published.length, { timeout: 2000 })
+    }).toPass({ timeout: 45000 })
+    await noHorizontalScroll(page)
+    // owner's sketch: name (centred) → bordered box with description + fee → full-width button, in that order
+    for (const card of await page.getByTestId('programme-card').all()) {
+      const box = (await card.boundingBox())!
+      const title = card.getByRole('heading', { level: 3 })
+      const details = card.getByTestId('programme-details')
+      const button = card.locator('a, span[aria-disabled]').last()
+      expect(await title.evaluate((e) => getComputedStyle(e).textAlign)).toBe('center')
+      expect(await details.evaluate((e) => parseFloat(getComputedStyle(e).borderTopWidth))).toBeGreaterThan(0)
+      await expect(details.getByTestId('programme-fee')).toBeVisible()
+      const [t, d, b] = [(await title.boundingBox())!, (await details.boundingBox())!, (await button.boundingBox())!]
+      expect(t.y + t.height).toBeLessThanOrEqual(d.y)
+      expect(d.y + d.height).toBeLessThanOrEqual(b.y)
+      expect(b.width / box.width).toBeGreaterThan(0.8)
+    }
+    await expect(main.getByRole('link', { name: 'Register', exact: true })).toHaveAttribute('href', '/register')
     await noHorizontalScroll(page)
   })
 
@@ -120,7 +140,7 @@ test.describe('Programme page – follows Programme Management', () => {
 
       await set({ registration_open: true })
       await expect(demo.getByText('Registration open')).toBeVisible({ timeout: 10000 })
-      await expect(demo.getByRole('link', { name: 'Ask about registration' })).toBeVisible()
+      await expect(demo.getByRole('link', { name: 'Enquire to register' })).toBeVisible()
       await set({ registration_open: false })
       await expect(demo.getByText('Registration closed').first()).toBeVisible({ timeout: 10000 })
 
