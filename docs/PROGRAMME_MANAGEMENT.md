@@ -11,7 +11,10 @@ that lists every **published** programme from the database. Each card shows:
 - a status pill: **Registration open** or **Registration closed**;
 - the action: **Register now** (open, membership fee), **Ask about registration** (open, separate fee – goes to Contact), or a disabled **Registration closed**.
 
-Changes made by an admin appear on the site within about a minute (the list is cached for 60 s in each browser). **No code change or redeploy is needed.**
+Changes made by an admin appear on the public page without a code change or redeploy: the list is read fresh from the database on every visit,
+again whenever a visitor returns to the tab or the window regains focus, and every minute while the page is open (1 Dec 2026 change; before, a
+browser could keep a copy for up to 60 s and an open page never refreshed). The section shows a loading skeleton, a clear message when no
+programme is published, and an error message with **Try again** if the list cannot be loaded (before, it silently disappeared).
 One outdated sentence on the page about the final exam was corrected to match the current exam options.
 
 ## 2. Admin → Programme Management (`/admin/programmes`)

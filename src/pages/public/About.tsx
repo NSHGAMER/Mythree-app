@@ -4,13 +4,14 @@ import { OrnamentDivider } from '../../components/Brand'
 import { buttonClass, Card } from '../../components/ui'
 import { useDocumentTitle } from '../../hooks/useAsync'
 
-export function PageHero({ eyebrow, title, sanskrit, children }: { eyebrow: string; title: string; sanskrit?: string; children?: React.ReactNode }) {
+/** `sanskritClassName` sets the subtitle size (default text-xl = 20px); only the About page uses a larger one. */
+export function PageHero({ eyebrow, title, sanskrit, sanskritClassName = 'text-xl', children }: { eyebrow: string; title: string; sanskrit?: string; sanskritClassName?: string; children?: React.ReactNode }) {
   return (
     <section className="paisley-bg border-b border-line">
       <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:py-20">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-ink">{eyebrow}</p>
         <h1 className="mt-3 text-4xl text-ink sm:text-5xl">{title}</h1>
-        {sanskrit && <p lang="sa" className="sanskrit mt-3 text-xl text-maroon-ink">{sanskrit}</p>}
+        {sanskrit && <p lang="sa" className={`sanskrit mt-3 ${sanskritClassName} text-maroon-ink`}>{sanskrit}</p>}
         <OrnamentDivider className="mt-6" />
         {children && <div className="mx-auto mt-6 max-w-2xl text-lg text-ink-2">{children}</div>}
       </div>
@@ -22,7 +23,7 @@ export default function AboutPage() {
   useDocumentTitle('About us')
   return (
     <>
-      <PageHero eyebrow="About us" title="A home for Sanskrit" sanskrit="स्वाध्यायप्रवचनाभ्यां न प्रमदितव्यम्">
+      <PageHero eyebrow="About us" title="A home for Sanskrit" sanskrit="स्वाध्यायप्रवचनाभ्यां न प्रमदितव्यम्" sanskritClassName="text-[22px] leading-[1.4]">
         Mythree – <span lang="sa" className="sanskrit">संस्कृतगृहम्</span> is the learning programme of Maitrī Samskṛta-Samskṛti Pratiṣṭhāna, Bengaluru.
       </PageHero>
       <div className="mx-auto max-w-5xl px-4 py-14">

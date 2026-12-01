@@ -1,4 +1,4 @@
-import { cached, invalidate, withRetry } from './cache'
+import { cached, invalidate, singleFlight, withRetry } from './cache'
 import { supabase } from './supabase'
 import type {
   AppSettings,
@@ -148,7 +148,8 @@ export const api = {
   // Chapter learning materials (published + enabled only; files via signed URLs)
   chapterMaterials: (chapterId: string) => rpc<import('./materials').ChapterMaterial[]>('chapter_materials_for', { p_chapter: chapterId }),
   // Public programme listing (fees are display-only; payment stays the ₹151 membership flow)
-  programmes: () => cached('programmes', () => rpc<import('../types').PublicProgramme[]>('public_programmes'), { ttlMs: 60_000 }),
+  /** Always fresh (de-duplicated only): admins expect the public page to follow their changes at once. */
+  programmes: () => singleFlight('programmes', () => rpc<import('../types').PublicProgramme[]>('public_programmes')),
 
   // Registration fee (mandatory ₹151)
   myRegistration: () => rpc<RegistrationInfo>('my_registration'),
