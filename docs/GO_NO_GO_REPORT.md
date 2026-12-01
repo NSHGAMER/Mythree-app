@@ -1,8 +1,41 @@
-# Go / No-go – Mythree registration launch (Supabase Free + custom SMTP + Turnstile + waves)
+# Go / No-go – Mythree
 
-_Updated 1 Dec 2026 · branch `feature/professor-requirements` · staging only · production, billing, `main`, domain and deployments unchanged_
+_Updated 1 Dec 2026, about 08:15 IST · branch `feature/professor-requirements` · staging only · production, billing, `main`, domain and deployments unchanged_
 
-## Decision on 1 Dec 2026: **still NO-GO.**
+## Decisions (1 Dec 2026, demonstration readiness round)
+| Decision | Result |
+|---|---|
+| **Progress demonstration** | **DEMONSTRATION GO WITH LIMITATIONS** |
+| **Production launch** | **PRODUCTION NO-GO** |
+
+**Why "go with limitations" for the demonstration:** all 28 features work on staging and pass their tests (`PROJECT_COMPLETION_STATUS.md`);
+demo data is synthetic; admin permissions are verified at the database and on screen. The limitations, all disclosed in
+`DEMONSTRATION_GUIDE.md`:
+1. Your own admin login needs one 5-minute dashboard step (`REMAINING_OWNER_ACTIONS.md` #1) – until then the demo can use the staging test admin.
+2. Member-side steps use existing synthetic test members (no new accounts, per your rule).
+3. E-mail confirmation and any Razorpay checkout cannot be shown (no staging e-mail, no test keys).
+4. The staging site runs on your laptop (http://localhost:4173); it is not hosted.
+
+**Why production stays NO-GO:** no real e-mail sign-up, no Razorpay test checkout or signed webhook from Razorpay, no real backup/restore,
+capacity not validated (500 requests at once overload the Free API pool), official accounts/domain on hold, and the production rollout is not approved.
+
+| Item | Status 1 Dec | Evidence |
+|---|---|---|
+| Application features (28) | ✅ completed / ready for demonstration | `PROJECT_COMPLETION_STATUS.md` |
+| Admin access + permissions | ✅ verified (21 admin functions refused to members, pending members and visitors; 403 on admin URLs; every admin menu page opens) · your login: owner step | `tests/db/admin_access.test.ts`, `tests/e2e/phases.spec.ts`, `REMAINING_OWNER_ACTIONS.md` |
+| Regression | ✅ unit 116/116 · database 84/84 · screen 117 passed, 19 skipped by design (Turnstile without key, one desktop-only workflow) · SQL suites 4/4 · build OK · lint 0 errors | `docs/verification/unit-tests.log`, `db-tests.log`, `e2e-all.log`, `demo-readiness/` |
+| Flaky admin screen test | ✅ fixed (in-app navigation instead of 5 cold reloads); 16/16 repeated alone; passes in the full run | `TRAFFIC_MANAGEMENT_STATUS.md` §6 |
+| Traffic management | ⏳ **in progress** – protections in place, Launch monitor added; full wave run with real sign-up pending | `TRAFFIC_MANAGEMENT_STATUS.md` |
+| Payments | ⏳ **in progress** – logic verified, same-order duplicate gap fixed (0015); test-mode checkout pending keys | `PAYMENT_INTEGRATION_STATUS.md` |
+| Backup/restore | ⛔ script verified · backup **not generated** · integrity **not checked** · restore **not done** – needs `STAGING_DB_URL` | `BACKUP_RESTORE.md` |
+| Staging e-mail, Auth limits, Turnstile | ⛔ owner steps | `REMAINING_OWNER_ACTIONS.md` |
+
+Costs this round: **₹0** (nothing bought, no plan changed).
+
+---
+_Earlier entries below._
+
+## Decision on 1 Dec 2026 (earlier round): **still NO-GO.**
 The complete real flow (sign-up e-mail → confirmation → Razorpay test payment → member ID → recovery) has **not** run yet, and the real
 backup/restore drill is blocked. New features (learning materials, programme management) are built and tested on staging and are **not** blockers.
 
@@ -16,7 +49,7 @@ backup/restore drill is blocked. New features (learning materials, programme man
 | E-mail (staging) | ⛔ owner: Gmail SMTP with a separate test Gmail (recommended) or SMTP2GO | `docs/SMTP_SETUP.md` §6 |
 | Razorpay test checkout (T1–T5, T7–T9) | ⛔ owner: test keys + webhook secret on staging | `docs/RAZORPAY_TEST_MODE.md` §2–3, §8 |
 | Auth limits + Turnstile (staging) | ⛔ owner: record current values, enable Turnstile, then raise limits | `docs/TURNSTILE_SETUP.md` (last section) |
-| Real pg_dump restore drill | ⛔ owner: `STAGING_DB_URL` secret; run 46553686188 stopped at *Check secret* | `docs/BACKUP_RESTORE.md` |
+| Real pg_dump restore drill | ⛔ owner: `STAGING_DB_URL` secret (still missing at 08:15 IST); run 46553686188 stopped at *Check secret* | `docs/BACKUP_RESTORE.md` |
 | Production admin + 0005–0013 rollout | 📄 instructions ready, nothing run | `docs/PRODUCTION_ROLLOUT.md` |
 
 Costs (INR): nothing new this round – ₹0. The staging e-mail option recommended above is ₹0. For launch see §5/§6 below and `docs/LAUNCH_PLAN_BUDGET.md`.

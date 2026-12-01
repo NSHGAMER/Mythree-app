@@ -8,6 +8,14 @@ exam_deadline_suite   PASS  late_page/late_submit=EXAM_CLOSED, status_after=expi
                             rate_limit_sequence=[true,true,true,false]
 registration_suite    FAIL (test setup) at commit 8534dcd: it opened two orders at once for one member, which migration 0010
                             (one open order per member) now refuses – unique violation registration_payments_one_open.
-                            Setup fixed: the second order is created after the first is settled. Re-run after push: see below.
+                            Setup fixed: the second order is created after the first is settled. Re-run from commit 7cfca28 (md5 136981c1…): PASS – see below.
 same_order_suite.sql  PASS  (0015) first.already=false UID SAME1111 receipt MYR-2026-003627; replay same payment already=true;
                             second payment same order duplicate=true; extras_rows=1; refund_notifications=1; paid_rows=1; receipts=1; confirmed
+
+registration_suite.sql (commit 7cfca28)  PASS  SUBR3210, ALXX0007, XXXX3210, ABRA1234; GUARDIAN_PHONE_REQUIRED; PHONE_REQUIRED;
+                            pending_gate=REGISTRATION_PENDING; AMOUNT_MISMATCH; first payment ANAN5678 + MYR-2026-003628; replay already=true;
+                            second order duplicate=true, failed, DUPLICATE_PAYMENT_REFUND_REQUIRED; sibling ANAN5678-2; parent PARE5678;
+                            late failure leaves T1 paid; ORDER_NOT_FOUND; one-paid index rejects a second paid row; ENGLISH_NAME_REQUIRED/INVALID
+same_order_suite.sql (commit 7cfca28)    PASS  same results as above (receipt MYR-2026-003629)
+rollback 0015 rehearsal                 PASS  inside an aborted transaction: lock_timeout=3s kept, service_role grant kept, extras table dropped;
+                                              afterwards the live staging function and table were unchanged
