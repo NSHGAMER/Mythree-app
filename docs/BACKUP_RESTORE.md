@@ -29,6 +29,15 @@ _1 Dec 2026 · staging only · the full procedure (nightly backup, decryption, r
    (Or GitHub → Actions → *Database restore drill (staging)* → *Re-run jobs*.)
 
 ## 4. Latest run
+| Stage | Status (1 Dec 2026) |
+|---|---|
+| Backup script verified | ✅ workflow reviewed; schema/data comparison query tested on staging |
+| Backup generated | ❌ not yet – `STAGING_DB_URL` missing |
+| Backup integrity checked | ❌ not yet |
+| Actual restore completed | ❌ not yet |
+| Actual restore verified | ❌ not yet |
+The restore target is a throw-away PostgreSQL container on the GitHub runner, so the active staging database is never overwritten.
+
 **1 Dec 2026: BLOCKED.** The workflow started on push (run 46553686188) and stopped at *Check secret*: `STAGING_DB_URL` is not set. No dump was taken.
 The in-database simulation from 28 Nov is **not** a substitute; the real backup path is still unproven until §3 is done.
 
@@ -36,3 +45,4 @@ The in-database simulation from 28 Nov is **not** a substitute; the real backup 
 | Date (UTC) | Commit | Result | Notes |
 |---|---|---|---|
 | 2026-12-01 | 99d3431 | **blocked** (secret missing) | https://github.com/NSHGAMER/Mythree-app/actions/runs/46553686188 – steps after *Check secret* skipped |
+| 2026-12-01 | e85186b | **blocked** (secret missing) | https://github.com/NSHGAMER/Mythree-app/actions/runs/46559693687 – re-checked for the demonstration round; steps after *Check secret* skipped |
