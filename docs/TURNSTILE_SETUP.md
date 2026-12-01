@@ -58,3 +58,20 @@ For automated tests Cloudflare publishes dummy keys: site key `1x000000000000000
 - This does not change email confirmation or phone-OTP policy (those stay as they are until you decide).
 - The load-test script calls Auth directly; once CAPTCHA is on, use `1x0000000000000000000000000000000AA` (dummy secret)
   on staging for load tests, or switch CAPTCHA off on staging during a test window.
+
+## Staging Auth limits for the shared Wi-Fi test (1 Dec 2026 – owner dashboard action)
+The Supabase MCP tools I use cannot read or change Auth settings, so **you** check and change these in
+Supabase → **mythree-staging** → Authentication → **Rate Limits**. Production is not touched.
+
+1. **First write down the current values** (screenshot) – that is the "verify first" step and lets us restore them.
+2. **Enable Turnstile on staging first** (Step 2 above). Raising limits without CAPTCHA would let bots use the higher limits.
+3. Then set:
+   | Limit | Value for the test |
+   |---|---|
+   | Sign-ups and sign-ins (per 5 min per IP) | **200** |
+   | Token refreshes (per 5 min per IP) | **500** |
+   | Token verifications – OTP / magic link (per 5 min per IP) | **200** |
+   | E-mails sent (per hour) | **1,200** (only meaningful with custom SMTP; with Gmail SMTP keep **100**, see `docs/SMTP_SETUP.md` §6) |
+4. Tell me when done; I then run the shared-IP tests from one machine (= one IP, like a college Wi-Fi):
+   R1 before raising (expect HTTP 429 after ~30 sign-ups/sign-ins in 5 min) and R2 after raising (150 sign-ins in one wave, all succeed),
+   using Cloudflare's dummy Turnstile secret on staging so the script can pass the CAPTCHA.

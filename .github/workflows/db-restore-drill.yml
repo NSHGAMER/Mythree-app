@@ -1,6 +1,7 @@
 # Backup + restore drill (STAGING database only). Takes a real pg_dump exactly like db-backup.yml, restores it into a fresh,
 # isolated PostgreSQL 17 container on the GitHub runner (free, deleted after the job), and compares every table's row count
-# and content checksum with the source. Nothing is written to Supabase.
+# and content checksum with the source, plus every constraint, index, function, trigger and policy in the public schema.
+# Nothing is written to Supabase.
 #
 # Required repository secret (Settings → Secrets and variables → Actions):
 #   STAGING_DB_URL – Session-pooler connection string of the STAGING project mythree-staging (never production)
@@ -110,6 +111,32 @@ jobs:
           rm -f work/mythree.dump
           [ $fail -eq 0 ] || { echo "::error::restored data differs from the source"; exit 1; }
 
+      - name: Verify – schema objects (constraints, indexes, functions, triggers, policies), source vs restored
+        env:
+          SRC: ${{ secrets.STAGING_DB_URL }}
+        run: |
+          set -euo pipefail
+          # one line per object in the public schema, so any missing object is listed by name
+          Q="select 'constraint '||conrelid::regclass||' '||conname from pg_constraint where connamespace='public'::regnamespace
+             union all select 'index '||indexname from pg_indexes where schemaname='public'
+             union all select 'function '||p.oid::regprocedure from pg_proc p where p.pronamespace='public'::regnamespace
+             union all select 'trigger '||tgrelid::regclass||' '||tgname from pg_trigger t join pg_class c on c.oid=t.tgrelid
+               where c.relnamespace='public'::regnamespace and not t.tgisinternal
+             union all select 'policy '||tablename||' '||policyname from pg_policies where schemaname='public'
+             order by 1"
+          docker run --rm --network host -e SRC postgres:17 bash -c "psql \"\$SRC\" -At -c \"$Q\"" > work/objects_source.txt
+          docker run --rm --network host postgres:17 psql "$TARGET" -At -c "$Q" > work/objects_restored.txt
+          missing=$(comm -23 work/objects_source.txt work/objects_restored.txt | tee work/objects_missing.txt | wc -l)
+          {
+            echo ""; echo "### Schema objects (public)"
+            echo "| kind | source | restored |"; echo "|---|---|---|"
+            for k in constraint index function trigger policy; do
+              echo "| $k | $(grep -c "^$k " work/objects_source.txt || true) | $(grep -c "^$k " work/objects_restored.txt || true) |"
+            done
+            echo ""; echo "missing after restore: $missing"; echo '```'; head -50 work/objects_missing.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$missing" -eq 0 ] || { echo "::error::$missing schema objects missing after restore"; exit 1; }
+
       - name: Upload drill evidence (no data, no secrets)
         if: always()
         uses: actions/upload-artifact@v4
@@ -120,4 +147,5 @@ jobs:
             work/restore_errors.txt
             work/restore_error_kinds.txt
             work/table_data_entries.txt
+            work/objects_missing.txt
           retention-days: 30

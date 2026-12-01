@@ -1,0 +1,2 @@
+Restore drill trigger. Change this line to re-run the staging drill.
+run: 2026-12-01 #1

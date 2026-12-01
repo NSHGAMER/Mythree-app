@@ -12,7 +12,7 @@ _Prices from official pages read 29 Nov 2026 · 1 USD = ₹92.97 · "incl. GST" 
 | 4 | Vercel Hobby non-commercial restriction | **Done (assessment)** – a mandatory ₹151 fee is very likely commercial use; budget Vercel Pro (≈ ₹2,194/month incl. GST) or a free host that allows commercial use before the fee goes live | `docs/VERCEL_HOBBY_ASSESSMENT.md` |
 | 5 | Amazon SES guide (domain, SPF, DKIM, DMARC, sandbox, limits) | **Done** | `docs/AMAZON_SES_SETUP.md` |
 | 6 | 1 GB storage limit + private answer-sheet plan | **Done** – limit confirmed (Free: 1 GB, 50 MB per file); plan: batches ≤ 250 + purge on Free, Cloudflare R2 (10 GB free, private, pre-signed URLs) next | `docs/ANSWER_SHEET_STORAGE_PLAN.md` |
-| 7 | Production admin + deployment steps 0005–0010 | **Done (written, not executed)** – production has 0 admins; exact SQL and order; CLI pitfall documented | `docs/PRODUCTION_ROLLOUT_STEPS.md` |
+| 7 | Production admin + deployment steps 0005–0010 | **Done (written, not executed)** – production has 0 admins; exact SQL and order; CLI pitfall documented | `docs/PRODUCTION_ROLLOUT.md` |
 | 8 | Actual backup + restoration test | **BLOCKED** – workflow `.github/workflows/db-restore-drill.yml` is ready (real `pg_dump` → isolated PostgreSQL 17 on GitHub's runner → per-table row count + checksum comparison) but needs the `STAGING_DB_URL` GitHub secret (§5). The earlier in-database drill passed 33/33 tables | `docs/verification/backup-restore-drill.md` |
 
 ## 2. 14-wave simulation (staging, Supabase Free / Nano, 29 Nov 2026 09:28–11:44 UTC)
@@ -100,4 +100,4 @@ Mitigations: the launch-day stop rule (pause the next wave if > 2 % of a wave fa
 2. Razorpay test keys on staging → run `loadtest/registration-e2e.mjs` (real `/signup` + e-mail + checkout + webhook), including the shared-IP run with the default sign-up limit.
 3. `STAGING_DB_URL` secret → backup/restore test.
 4. Decision on Vercel Hobby vs Pro or another host before the fee goes live.
-5. Approval of `docs/PRODUCTION_ROLLOUT_STEPS.md` (migrations 0005–0010, functions, admin account).
+5. Approval of `docs/PRODUCTION_ROLLOUT.md` (migrations 0005–0010, functions, admin account).

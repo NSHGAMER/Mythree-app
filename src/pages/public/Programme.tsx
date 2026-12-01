@@ -1,5 +1,6 @@
 import { CalendarClock, CheckCircle2, Infinity as InfinityIcon, ScrollText, Target, Timer } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ProgrammeList } from '../../components/ProgrammeList'
 import { buttonClass, Card } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
 import { useDocumentTitle } from '../../hooks/useAsync'
@@ -34,6 +35,8 @@ export default function ProgrammePage() {
           </Card>
         </div>
 
+        <ProgrammeList />
+
         <h2 className="mt-16 text-3xl text-ink">How each chapter works</h2>
         <ol className="mt-6 space-y-4">
           {[
@@ -65,8 +68,8 @@ export default function ProgrammePage() {
             <ScrollText className="size-8 text-gold" />
             <h3 className="mt-3 text-xl text-ink">The final examination</h3>
             <p className="mt-2 text-sm text-ink-3">
-              When every chapter is complete, your dashboard shows “Yes, I am ready to take the Final Exam”. Confirm it and the organisation
-              posts a printed question paper to your registered address. There is no online final exam.
+              When every chapter is complete, your dashboard shows “Yes, I am ready to take the Final Exam”. Depending on the preference you
+              chose at registration, you either write the exam online on the scheduled date or receive a printed question paper by post.
             </p>
           </Card>
         </div>

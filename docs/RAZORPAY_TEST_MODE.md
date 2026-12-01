@@ -89,3 +89,23 @@ Record the Razorpay payment ID and the result for every row.
 - Live checkout has not been run yet (no test keys were available). Everything up to the Razorpay API call is tested
   (signature checks, idempotency, duplicate handling, gating – see `tests/db/registration_suite.sql`, `tests/db/phases.test.ts`).
 - Refund webhooks are not processed; a refund made in the Razorpay dashboard is not reflected automatically in the admin list.
+
+## 8. Test plan on your personal Razorpay account – TEST MODE only (1 Dec 2026)
+**Rules:** only `rzp_test_…` keys; never live keys; no real fees are collected through your personal account. You enter the keys yourself in the
+staging dashboard (§3) – never in chat. `payments-config` must show `"test_mode":true` before any test; if it shows `false`, remove the key at once.
+
+**Status today:** staging has **no keys** (`payments-config` → `enabled:false`). Everything below except T6 waits for your §2–§3 steps.
+
+| # | Your scenario | How it is tested | Expected | Status |
+|---|---|---|---|---|
+| T1 | Successful checkout | browser, test UPI `success@razorpay` | confirmed, one member ID, one receipt | waiting for keys |
+| T2 | Failed checkout | `failure@razorpay` | stays pending, retry possible, row `failed` | waiting for keys |
+| T3 | Closed tab | close Checkout before paying, reopen | same open order reused (0010), no second order | waiting for keys |
+| T4 | Payment captured but browser interrupted | pay, then kill the tab before `registration-verify` | webhook confirms within seconds; if the webhook is off, `payments-reconcile` within 10 min; **Check payment status** shows it | waiting for keys |
+| T5 | Duplicate webhook | resend the same `payment.captured` from Razorpay → Webhooks → *Resend*, and by script twice | second call is a no-op: still one UID, one receipt | waiting for keys (DB side already proven: `mark_registration_paid` twice → 0 doubles in the 14-wave run) |
+| T6 | Invalid webhook signature | forged `payment.captured` with `x-razorpay-signature: deadbeef` | **HTTP 401, nothing changed** | **PASS on staging, 1 Dec 2026** (`payments-webhook` → 401, `registration-verify` → 401). Note: with no webhook secret set the function fails closed; repeat once the secret is set to prove the HMAC check itself (also covered by `supabase/functions/_shared/crypto.test.ts`). |
+| T7 | Repeated status requests | press **Check payment status** 10× / script 50 calls | same answer, no extra orders/receipts | waiting for keys (without keys it returns the pending state consistently) |
+| T8 | Activation only after verified payment | pending member opens learning pages before/after paying; forged `registration-verify` call | blocked before; confirmed only after Razorpay says *captured* for the same order and amount | DB/RLS side PASS (phases suite); live part waiting for keys |
+| T9 | No duplicate receipts or member IDs | after T1–T7: `select receipt_no, count(*) … having count(*)>1` and the same for `member_uid` | 0 rows | unique constraints in place; final check after the live run |
+
+After the run I record payment IDs and results in `docs/verification/razorpay-test-run.md`. Refunds of test payments are not needed (no real money).

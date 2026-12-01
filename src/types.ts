@@ -355,3 +355,28 @@ export interface MemberRow {
   state: string | null
   total_count: number
 }
+
+/** Programme card on the public Programme page (from public_programmes()). */
+export interface PublicProgramme {
+  id: string
+  slug: string
+  name: string
+  short_description: string
+  description: string | null
+  highlights: string[]
+  /** membership = the mandatory platform fee (₹151, paid through registration); separate = display-only programme fee; free */
+  fee_mode: 'membership' | 'separate' | 'free'
+  fee: number
+  duration_days: number | null
+  duration_note: string | null
+  banner_path: string | null
+  registration_open: boolean
+}
+
+export interface ProgrammeRow extends Omit<PublicProgramme, 'fee'> {
+  fee_amount: number | null
+  status: 'draft' | 'published' | 'archived'
+  position: number
+  archived_at: string | null
+  updated_at: string
+}

@@ -1,6 +1,7 @@
 import { ArrowLeft, BookMarked, CheckCircle2, Clock, ListChecks, Lock, PlayCircle, Target, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ChapterMaterials } from '../../components/ChapterMaterials'
 import { Alert, Button, buttonClass, Card, EmptyState, Pill, SkeletonCards } from '../../components/ui'
 import { useAsync, useDocumentTitle } from '../../hooks/useAsync'
 import { api } from '../../lib/api'
@@ -60,6 +61,8 @@ export default function ChapterPage() {
             <Info icon={<Zap />} label="Reward" value={`${ch.xp_reward} XP`} />
             <Info icon={<Clock />} label="Time" value={ch.time_limit_minutes ? `${ch.time_limit_minutes} min` : 'No limit'} />
           </div>
+          <ChapterMaterials chapterId={ch.id} />
+
           {ch.attempts > 0 && (
             <p className="text-sm text-ink-3">Your best score: <strong className="text-ink">{Math.round(ch.best_percentage)}%</strong> across {ch.attempts} attempt{ch.attempts > 1 ? 's' : ''}.</p>
           )}

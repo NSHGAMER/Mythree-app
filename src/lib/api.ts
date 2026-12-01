@@ -26,7 +26,7 @@ async function rpcOnce<T>(fn: string, args?: Record<string, unknown>): Promise<T
 // Functions that are safe to repeat (reads, or writes made idempotent on the server). Transient
 // overload errors (429/503/504/network) are retried with exponential backoff + jitter.
 const IDEMPOTENT = new Set([
-  'my_dashboard', 'leaderboard', 'my_videos', 'my_exam', 'my_registration', 'faq_answer', 'get_challenge',
+  'my_dashboard', 'leaderboard', 'my_videos', 'my_exam', 'my_registration', 'faq_answer', 'get_challenge', 'chapter_materials_for', 'public_programmes',
   'start_chapter_test', 'submit_chapter_test', 'submit_challenge', 'record_video_progress', 'request_final_exam',
   'submit_exam', 'register_exam_page', 'admin_member_overview', 'admin_analytics', 'admin_registrations',
 ])
@@ -144,6 +144,11 @@ export const api = {
     cached('videos', () => rpc<{ videos: VideoLesson[]; upcoming: { position: number; title: string; publish_at: string }[] }>('my_videos'), { ttlMs: 30_000 }),
   recordVideoProgress: (videoId: string, position: number) =>
     rpc<{ watched_seconds: number; completed: boolean; percent: number }>('record_video_progress', { p_video_id: videoId, p_position: position }),
+
+  // Chapter learning materials (published + enabled only; files via signed URLs)
+  chapterMaterials: (chapterId: string) => rpc<import('./materials').ChapterMaterial[]>('chapter_materials_for', { p_chapter: chapterId }),
+  // Public programme listing (fees are display-only; payment stays the ₹151 membership flow)
+  programmes: () => cached('programmes', () => rpc<import('../types').PublicProgramme[]>('public_programmes'), { ttlMs: 60_000 }),
 
   // Registration fee (mandatory ₹151)
   myRegistration: () => rpc<RegistrationInfo>('my_registration'),

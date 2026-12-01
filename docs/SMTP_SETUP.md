@@ -50,3 +50,38 @@ No provider page showed INR prices; card payments in USD may add a 2–3.5 % for
 - [ ] Bounce/complaint notifications go to an address you read
 - [ ] Never send test bursts to made-up addresses (bounces damage the domain's reputation). For volume tests use Amazon SES's mailbox simulator
       or Gmail `+tag` addresses of your own test account.
+
+## 6. Staging test without a domain (1 Dec 2026) – SMTP2GO free + Gmail sender?
+You asked for SMTP2GO's free plan on **staging**, using your personal Gmail as the sender only if that is supported and safe.
+
+**What I could check**
+- `_dmarc.gmail.com` (DNS lookup, 1 Dec 2026): `v=DMARC1; p=none; sp=quarantine; rua=mailto:mailauth-reports@google.com`.
+- Google's sender guidelines (support.google.com/a/answer/81126) list as a requirement: *"Don't impersonate Gmail From: headers."* They also say Gmail
+  "will begin using a DMARC quarantine enforcement policy" for such mail. A third-party service (SMTP2GO, SES, Resend …) cannot DKIM-sign or
+  SPF-align for `gmail.com`, so a `From: you@gmail.com` sent through it **fails DMARC alignment**. Today (`p=none`) it may still arrive, but often in spam,
+  and Google says delivery "might" be affected.
+- SMTP2GO's own help pages refused automated reading (HTTP 403), so I could **not** confirm whether SMTP2GO lets you verify a single `@gmail.com`
+  sender, nor its free-plan hourly limit. On 29 Nov its sign-up form rejected a Gmail address ("work e-mail" required).
+
+**Recommendation for the staging test (₹0, no domain, no DMARC problem): use Gmail's own SMTP with a separate test Gmail account**
+Mail sent through `smtp.gmail.com` by the Gmail account itself is signed by Google, so SPF/DKIM/DMARC all pass.
+1. Create a **new** Gmail account just for this (for example `mythree.staging.test@gmail.com`). Do not use your main personal mailbox: an app password gives full mail access.
+2. In that account: Google Account → Security → turn on 2-Step Verification → **App passwords** → create one named "Supabase staging". Keep it in your password manager.
+3. Supabase → **mythree-staging** → Authentication → Emails → SMTP Settings → Enable custom SMTP:
+   host `smtp.gmail.com`, port `587`, username = that Gmail address, password = the app password, sender e-mail = the same address, sender name `Mythree (staging)`.
+4. Authentication → Rate Limits → e-mails per hour: **100** for this test (personal Gmail allows about 500 recipients a day; Google may lock the account if exceeded).
+5. Test: sign up on the staging preview with `+tag` addresses of your Gmail inbox (`yourname+t1@gmail.com`), confirm each e-mail arrives in the **inbox** and the link confirms the account.
+   I run `loadtest/registration-e2e.mjs` once you tell me (only) the inbox address.
+
+If you still prefer SMTP2GO: sign in to SMTP2GO → *Sending → Verified Senders* and see whether "Single sender e-mails" accepts your Gmail address.
+If it does, the settings are host `mail.smtp2go.com`, port `2525` or `587`, an SMTP user created under *Sending → SMTP Users*. Expect the DMARC issue above.
+
+**Not suitable for the launch.** Gmail SMTP (≈ 500/day) and a Gmail From address are for the staging test only. Production keeps the built-in sender until
+the official domain exists; **no production SMTP change is made**.
+
+**When the official domain arrives (domain purchase is ON HOLD – nothing bought)**
+1. Choose the provider (§3: Amazon SES cheapest, SMTP2GO Starter simplest for the launch month).
+2. Add SPF, DKIM and DMARC records for `mail.<domain>`; wait for "verified".
+3. Staging: replace the Gmail SMTP settings with the provider's, sender `no-reply@mail.<domain>`; repeat the test.
+4. Production (after your approval): same settings, then rate limit 1,200/hour for launch day.
+5. Remove the staging app password (Google Account → App passwords → delete).

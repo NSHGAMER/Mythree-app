@@ -2,8 +2,8 @@
  RUN  v5.1.2 C:/ALL Codings/App-Main/Mythree
 
 
- Test Files  11 passed (11)
-      Tests  107 passed (107)
-   Start at  06:45:50
-   Duration  6.98s (environment 72%, setup 13%, tests 10%, import 4%, transform 1%, worker 1%)
+ Test Files  12 passed (12)
+      Tests  113 passed (113)
+   Start at  06:39:01
+   Duration  10.66s (environment 49%, setup 36%, tests 7%, import 5%, transform 3%, worker 1%)
 
