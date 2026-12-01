@@ -41,13 +41,15 @@ begin
     r := r || '{"pending_gate":"ACCEPTED (bug)"}';
   exception when others then r := r || jsonb_build_object('pending_gate', sqlerrm); end;
   insert into public.registration_payments (user_id, amount_paise, idempotency_key, razorpay_order_id) values (u1, 15100, gen_random_uuid(), 'order_T1');
-  insert into public.registration_payments (user_id, amount_paise, idempotency_key, razorpay_order_id) values (u1, 15100, gen_random_uuid(), 'order_T2');
   begin perform public.mark_registration_paid('order_T1','pay_T1',100,'upi'); r := r || '{"amount_mismatch":"ACCEPTED (bug)"}';
   exception when others then r := r || jsonb_build_object('amount_mismatch', sqlerrm); end;
   x := public.mark_registration_paid('order_T1','pay_T1',15100,'upi');
   r := r || jsonb_build_object('paid_first', jsonb_build_object('uid', x->>'member_uid', 'already', x->'already', 'receipt', x->'payment'->>'receipt_no'));
   x := public.mark_registration_paid('order_T1','pay_T1',15100,'upi');
   r := r || jsonb_build_object('paid_replay_already', x->'already');
+  -- since 0010 only one order can be open at a time, so the second order exists only after the first is settled
+  -- (e.g. a member reaches Razorpay twice from an old tab); its capture must be flagged, never confirmed again
+  insert into public.registration_payments (user_id, amount_paise, idempotency_key, razorpay_order_id) values (u1, 15100, gen_random_uuid(), 'order_T2');
   x := public.mark_registration_paid('order_T2','pay_T2',15100,'upi');
   r := r || jsonb_build_object('second_order_duplicate', x->'duplicate', 'second_order_status', x->'payment'->>'status', 'second_reason', x->'payment'->>'failure_reason');
   r := r || jsonb_build_object('paid_rows_u1', (select count(*) from public.registration_payments where user_id=u1 and status='paid'),

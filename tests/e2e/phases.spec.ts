@@ -61,23 +61,61 @@ test('confirmed member: UID on dashboard, video classes, exam page, chatbot sugg
   await shot(page, 'p05-chatbot-suggestion')
 })
 
+/** Navigate the way an admin does – through the admin menu, without reloading the app. */
+async function adminNav(page: Page, label: string) {
+  const menu = page.getByRole('button', { name: 'Open admin menu' })
+  if (await menu.isVisible()) await menu.click()
+  await page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: label, exact: true }).click()
+}
+
+// Flake fix (1 Dec 2026): this test used page.goto() for each admin page, i.e. 5 full app boots (session restore + token
+// lock + profile read) in a row. One of those boots occasionally stalled for more than 5 s during the 8-worker run.
+// Normal boots measured 0.4–1.0 s under full load, and profile-read failures are retried (tests/e2e/resilience.spec.ts),
+// so the stall was in the repeated cold boots, not in these pages. Admins move between pages through the menu, which is
+// what the test now does – one boot after login, then in-app navigation.
 test('admin: registrations, videos, challenge sets, exam schedules, evaluation pages load', async ({ page }) => {
   await login(page, 'admin-test@mythree.test')
   await expect(page).toHaveURL(/\/admin$/, { timeout: 15000 })
-  await page.goto('/admin/registrations')
+  await adminNav(page, 'Registrations & UIDs')
   await expect(page.getByRole('heading', { name: /Registrations & member IDs/ })).toBeVisible()
   await expect(page.getByText(/LOAD\d{4}/).first()).toBeVisible({ timeout: 15000 })
   await shot(page, 'p06-admin-registrations')
-  for (const [path, heading] of [
-    ['/admin/videos', 'Video lessons'],
-    ['/admin/challenges', 'Daily & weekly tests'],
-    ['/admin/exam-schedules', 'Exam schedules'],
-    ['/admin/evaluation', 'Evaluation & results'],
+  for (const [label, path, heading] of [
+    ['Video lessons', '/admin/videos', 'Video lessons'],
+    ['Daily & weekly tests', '/admin/challenges', 'Daily & weekly tests'],
+    ['Exam schedules', '/admin/exam-schedules', 'Exam schedules'],
+    ['Evaluation & results', '/admin/evaluation', 'Evaluation & results'],
+    ['Launch monitor', '/admin/launch', 'Launch monitor'],
   ] as const) {
-    await page.goto(path)
-    await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+    await adminNav(page, label)
+    await expect(page).toHaveURL(new RegExp(`${path}$`))
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
     await shot(page, `p07-${path.split('/').pop()}`)
   }
+})
+
+test('admin: Guru Dakshina records, messages, notifications and settings open; a member is refused every admin page', async ({ page, browser }) => {
+  await login(page, 'admin-test@mythree.test')
+  await expect(page).toHaveURL(/\/admin$/, { timeout: 15000 })
+  for (const [label, heading] of [
+    ['Guru Dakshina', 'Guru Dakshina'],
+    ['Messages', 'Contact messages'],
+    ['Notifications', 'Notifications'],
+    ['Settings', 'Settings'],
+  ] as const) {
+    await adminNav(page, label)
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+  }
+  // the same pages typed directly into the address bar by a member show the 403 page, never admin data
+  const m = await browser.newPage()
+  await login(m, 'loadtest+94@mythree.test')
+  await expect(m).toHaveURL(/\/app$/, { timeout: 15000 })
+  for (const path of ['/admin', '/admin/members', '/admin/registrations', '/admin/launch', '/admin/settings']) {
+    await m.goto(path)
+    await expect(m.getByRole('navigation', { name: 'Admin' })).toHaveCount(0)
+    await expect(m.getByText(/403|not allowed|permission|Forbidden/i).first()).toBeVisible()
+  }
+  await m.close()
 })
 
 test('registration asks for an English spelling when the name is in another script', async ({ page }) => {

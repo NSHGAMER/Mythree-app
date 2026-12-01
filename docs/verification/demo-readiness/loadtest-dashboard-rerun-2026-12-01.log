@@ -1,0 +1,6 @@
+auth rate limit reached after 32 sign-ins; continuing with those sessions
+sessions: 32
+│ 0       │ 'my_dashboard x200' │ 200      │ 200 │ 0      │ { '200': 200 } │ 6244   │ 8379   │ 8448   │ 8466   │ 8484    │ 24  │ undefined    │
+auth rate limit reached after 9 sign-ins; continuing with those sessions
+sessions: 9
+│ 0       │ 'my_dashboard x500' │ 500      │ 481 │ 19     │ { '200': 481, '504': 19 } │ 23889  │ 26517  │ 26571  │ 26609  │ 26625   │ 19  │ '{"code":"PGRST003","details":null,"hint":null,"message":"Timed out acquiring connection from connection pool."}' │

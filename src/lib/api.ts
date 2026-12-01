@@ -179,6 +179,7 @@ export const api = {
   // Admin
   admin: {
     analytics: () => rpc<Record<string, unknown>>('admin_analytics'),
+    launchMonitor: () => rpc<LaunchMonitor>('admin_launch_monitor'),
     storageStatus: () => rpc<{ total_bytes: number; answer_sheet_bytes: number; quota_bytes: number; percent: number; retention_days: number; overdue_purges: number; awaiting_evaluation: number }>('admin_storage_status'),
     members: (p: { search?: string; filter?: string; sort?: string; dir?: string; limit?: number; offset?: number }) =>
       rpc<MemberRow[]>('admin_member_overview', {
@@ -229,4 +230,15 @@ export const api = {
     confirmRegistration: (userId: string, reference: string) =>
       rpc<string>('admin_confirm_registration', { p_user: userId, p_reference: reference }),
   },
+}
+
+/** admin_launch_monitor() (migration 0014) – read-only launch-day summary. */
+export interface LaunchMonitor {
+  generated_at: string
+  registrations: { confirmed: number; cancelled: number; pending_total: number; pending_not_started: number; pending_in_checkout: number; pending_failed_can_retry: number; paid_not_confirmed: number; recoverable: number }
+  payments: { paid_total: number; failed_total: number; open_orders: number; open_orders_older_than_15_min: number; refund_required: number; paid_last_30_min: number; failed_last_30_min: number; failure_rate_last_30_min: number }
+  windows: { start: string; signups: number; confirmed: number; failed: number }[]
+  signups_last_15_min: number
+  problems: { failed_jobs_24h: { job: string; at: string; message: string }[]; notifications_waiting: number | null }
+  health: { db_bytes: number; db_limit_bytes: number; storage_bytes: number; connections: number; max_connections: number; jobs: { job: string; schedule: string; last_status: string | null; last_run: string | null }[] }
 }

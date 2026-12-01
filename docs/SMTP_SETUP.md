@@ -85,3 +85,27 @@ the official domain exists; **no production SMTP change is made**.
 3. Staging: replace the Gmail SMTP settings with the provider's, sender `no-reply@mail.<domain>`; repeat the test.
 4. Production (after your approval): same settings, then rate limit 1,200/hour for launch day.
 5. Remove the staging app password (Google Account → App passwords → delete).
+
+## 7. Current staging e-mail setup and how to test it (1 Dec 2026)
+**Today:** staging uses Supabase's **built-in** sender. It delivers only to members of the Supabase organisation and about 2 e-mails per hour,
+so real member sign-ups cannot be confirmed by e-mail on staging. Production also uses the built-in sender (unchanged).
+
+**Temporary testing options (no domain):**
+| Option | Cost | Use |
+|---|---|---|
+| Built-in sender | ₹0 | only for your own admin invitation / password recovery (you are an organisation member) |
+| **Gmail SMTP with a separate test Gmail + app password** (recommended, §6) | ₹0 | sign-up confirmation and password-reset tests, ≈ 100/hour |
+| SMTP2GO free with a Gmail sender | ₹0 | possible only if SMTP2GO accepts the address; fails DMARC alignment (§6) |
+
+**Secure sender configuration:** the SMTP password (app password) is typed only into Supabase → Authentication → Emails → SMTP Settings.
+It is never stored in the repository, in Vercel, or in chat. Sender name `Mythree (staging)`.
+
+**Tests once configured (staging):**
+1. Authentication → URL Configuration: Site URL `http://localhost:4173`; redirect URLs `http://localhost:4173/**`.
+2. Sign-up confirmation: register with `yourtest+s1@gmail.com` on the local staging site → e-mail arrives (inbox, not spam) → link confirms →
+   login lands on the ₹151 page. (This creates one synthetic test member – do it after the demonstration, or with your approval.)
+3. Password reset: **Forgot password** with the same address → e-mail → `/reset-password` → new password works, old one does not.
+4. Wrong/unknown address: the app shows the same neutral message (no account enumeration).
+5. Check Authentication → Logs for `mail_from` = the test Gmail.
+
+**Future migration to the official domain:** see §6 "When the official domain arrives" and `docs/ACCOUNT_MIGRATION_PLAN.md` §3.

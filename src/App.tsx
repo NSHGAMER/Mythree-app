@@ -54,6 +54,7 @@ const AdminEvaluation = lazy(() => import('./pages/admin/Evaluation'))
 const AdminChallengeSets = lazy(() => import('./pages/admin/ChallengeSets'))
 const AdminMaterials = lazy(() => import('./pages/admin/Materials'))
 const AdminProgrammes = lazy(() => import('./pages/admin/Programmes'))
+const AdminLaunchMonitor = lazy(() => import('./pages/admin/LaunchMonitor'))
 const AdminRegistrations = lazy(() => import('./pages/admin/Registrations'))
 
 // Admin
@@ -153,6 +154,7 @@ export default function App() {
             <Route path="chapters" element={<AdminChapters />} />
             <Route path="materials" element={<AdminMaterials />} />
             <Route path="programmes" element={<AdminProgrammes />} />
+            <Route path="launch" element={<AdminLaunchMonitor />} />
             <Route path="chapters/:id" element={<AdminChapterEditor />} />
             <Route path="contributions" element={<AdminContributions />} />
             <Route path="faqs" element={<AdminFaqs />} />

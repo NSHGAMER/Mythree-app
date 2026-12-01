@@ -1,4 +1,4 @@
-# Production rollout – migrations 0005–0013, functions, admin account
+# Production rollout – migrations 0005–0015, functions, admin account
 
 _29 Nov 2026, reviewed again 1 Dec 2026 (0012 learning materials, 0013 programmes added) · **to be executed only after your explicit approval** · production project `mythree` (yflxqluyvueftocfzqzm)_
 
@@ -41,6 +41,8 @@ Check: sign in → you land on `/admin`. Keep at least **two** admins (one spare
 | 7b | `20261129000011_recovery_and_storage.sql` | lock time-outs, 15-page cap, storage settings |
 | 7c | `20261201000012_chapter_materials.sql` | `chapter_materials` table, private bucket `chapter-materials`, 2 RPCs; members see nothing until an admin publishes |
 | 7d | `20261201000013_programmes.sql` | `programmes` table, public bucket `programme-banners`, one published programme "Sanskrit Learning Programme" (fee shown = live ₹151 setting) |
+| 7e | `20261201000014_launch_monitor.sql` | read-only function `admin_launch_monitor` (Admin → Launch monitor) |
+| 7f | `20261201000015_same_order_duplicate_payment.sql` | table `registration_payment_extras`; `mark_registration_paid` also flags a second payment on the same order (lock_timeout kept) |
 | 8 | `select public.schedule_mythree_jobs('https://yflxqluyvueftocfzqzm.supabase.co/functions/v1');` | 4 cron jobs |
 
 How: paste each file into the production **SQL editor**, in order, one at a time, and check each succeeds before the next.
@@ -76,7 +78,7 @@ See `docs/VERCEL_HOBBY_ASSESSMENT.md` before charging fees on Hobby.
 
 ## 7. Rollback
 - **Frontend:** Vercel → Deployments → previous production deployment → *Instant Rollback*.
-- **Database, before any real payment:** run `supabase/rollback/20261201000013.down.sql`, `…0012`, `20261129000011.down.sql`, `…0010`, then `…0009`, `…0008`, `…0007`, `…0006`, `…0005`.
+- **Database, before any real payment:** run `supabase/rollback/20261201000015.down.sql`, `…0014`, `…0013`, `…0012`, `20261129000011.down.sql`, `…0010`, then `…0009`, `…0008`, `…0007`, `…0006`, `…0005`.
   These were rehearsed on staging. They delete the new tables' data, and the phone-uniqueness restore fails if members share phones.
 - **After real payments: never run the rollback scripts.** Fix forward; restore from the backup only as a last resort.
 
@@ -92,10 +94,12 @@ See `docs/VERCEL_HOBBY_ASSESSMENT.md` before charging fees on Hobby.
 | 0011 recovery/storage | 0005, 0007 | yes | `…0011` | staging |
 | 0012 learning materials | 0001 (`chapters`, `is_admin`), 0005 (`registration_status`) | yes – new objects only | `20261201000012.down.sql` | staging, 1 Dec (inside an aborted transaction, 0 tables left, nothing changed) |
 | 0013 programmes | 0005 (`app_settings.registration_fee`, `programme_days`) | yes – new objects + 1 seed row | `20261201000013.down.sql` | staging, 1 Dec (same test) |
+| 0014 launch monitor | 0005, 0008 (cron, pgmq), 0010 | yes – one read-only function | `20261201000014.down.sql` | not needed (drop function) |
+| 0015 same-order duplicate | 0005, 0011 | yes – replaces one function body, adds one table | `20261201000015.down.sql` (restores the 0005 body + 0011 lock_timeout) | staging, 1 Dec (aborted transaction: lock_timeout kept, service-role grant kept, table dropped; nothing changed) |
 
 Rules:
-- Apply strictly in file order. 0012 and 0013 are independent of each other but are listed in order so history matches staging.
-- Roll back in **reverse** order (0013 → 0005). The 0012/0013 rollbacks drop the material and programme rows; export them first (the commands are in each script).
+- Apply strictly in file order. 0012–0014 are independent of each other but are listed in order so history matches staging.
+- Roll back in **reverse** order (0015 → 0005). The 0012/0013 rollbacks drop the material and programme rows; export them first (the commands are in each script).
   Files in the two new buckets cannot be deleted by SQL; empty them in Dashboard → Storage.
 - **No blind `supabase db push`** (see §3). Paste each file in the SQL editor, or repair the history first.
 - No production admin is created and no production SQL is run until you approve this plan in writing.
