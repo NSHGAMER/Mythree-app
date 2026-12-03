@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { isDemoWaiver } from '../../lib/site'
 import {
   ArrowRight,
   BadgeCheck,
@@ -205,7 +206,7 @@ export default function DashboardPage() {
         <Link to="/app/profile" className="card flex flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-3"><BadgeCheck className="size-4 text-success" /> Registration</p>
           <p className="mt-2 font-mono text-2xl font-bold tracking-wide text-maroon-ink">{d.profile.member_uid ?? profile?.member_uid ?? '—'}</p>
-          <p className="mt-1 text-xs text-ink-3">{(d.profile.registration_status ?? profile?.registration_status) === 'confirmed' ? 'Registration fee paid · membership active' : 'Registration payment pending'}</p>
+          <p className="mt-1 text-xs text-ink-3">{(d.profile.registration_status ?? profile?.registration_status) !== 'confirmed' ? 'Registration payment pending' : isDemoWaiver(profile?.registration_note) ? 'Demo access (staging) · ₹151 fee not paid' : 'Membership active'}</p>
         </Link>
       </div>
 

@@ -39,6 +39,8 @@ export interface Profile {
   exam_preference: 'online' | 'offline'
   member_uid: string | null
   registration_status: 'pending_payment' | 'confirmed' | 'cancelled'
+  /** free-text note; a staging demonstration waiver starts with DEMO_WAIVER_PREFIX (src/lib/site.ts) */
+  registration_note?: string | null
   registration_confirmed_at: string | null
 }
 

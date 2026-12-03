@@ -11,3 +11,7 @@ export function canonicalFor(pathname: string): string {
   const p = pathname.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
   return `${SITE_URL}${p === '/' ? '/' : p}`
 }
+
+/** Marks a staging-only demonstration access waiver in profiles.registration_note (scripts/staging_demo_waiver.sql). Not a payment. */
+export const DEMO_WAIVER_PREFIX = 'STAGING DEMO ACCESS WAIVER'
+export const isDemoWaiver = (note?: string | null) => !!note && note.startsWith(DEMO_WAIVER_PREFIX)
