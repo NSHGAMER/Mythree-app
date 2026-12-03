@@ -54,3 +54,30 @@ test('a member never reaches an admin page, even when profile reads fail first',
   await expect(page.getByRole('heading', { name: 'Video lessons' })).toHaveCount(0)
   await expect(page.getByText(/403|not allowed|permission|Forbidden/i).first()).toBeVisible()
 })
+
+test('an admin who signs in from a member page lands in the Admin Dashboard; a member returns to the page they asked for', async ({ page, browser }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem('mythree-splash', '1')
+    localStorage.setItem('mythree-cookie-consent', JSON.stringify({ necessary: true, preferences: true, analytics: false, decidedAt: new Date().toISOString() }))
+    localStorage.setItem('mythree-install-dismissed', String(Date.now()))
+  })
+  await page.goto('/app/learn') // not signed in → login, remembering /app/learn
+  await expect(page).toHaveURL(/\/login$/)
+  await page.getByLabel('Email').fill('admin-test@mythree.test')
+  await page.locator('input[autocomplete="current-password"]').fill(PASSWORD!)
+  await page.getByRole('button', { name: 'Login' }).click()
+  await expect(page).toHaveURL(/\/admin$/, { timeout: 15000 })
+  await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible({ timeout: 15000 })
+
+  const m = await browser.newPage()
+  await m.addInitScript(() => {
+    sessionStorage.setItem('mythree-splash', '1')
+    localStorage.setItem('mythree-cookie-consent', JSON.stringify({ necessary: true, preferences: true, analytics: false, decidedAt: new Date().toISOString() }))
+  })
+  await m.goto('/app/learn')
+  await m.getByLabel('Email').fill('loadtest+96@mythree.test')
+  await m.locator('input[autocomplete="current-password"]').fill(PASSWORD!)
+  await m.getByRole('button', { name: 'Login' }).click()
+  await expect(m).toHaveURL(/\/app\/learn$/, { timeout: 15000 })
+  await m.close()
+})

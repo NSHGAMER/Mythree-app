@@ -1,6 +1,6 @@
 import { Eye, EyeOff, LogIn, MailCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Logo } from '../../components/Brand'
 import { captchaEnabled, Turnstile } from '../../components/Turnstile'
 import { Alert, Button, Card, Input } from '../../components/ui'
@@ -39,9 +39,6 @@ export function PasswordInput(props: React.ComponentProps<typeof Input>) {
 
 export default function LoginPage() {
   useDocumentTitle('Login')
-  const navigate = useNavigate()
-  const location = useLocation()
-  const from = (location.state as { from?: string } | null)?.from
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -61,7 +58,7 @@ export default function LoginPage() {
     setUnconfirmed(false)
     if (captchaEnabled && !captcha) return setErr('Please complete the security check.')
     setBusy(true)
-    const { data, error } = await supabase.auth.signInWithPassword({ ...parsed.data, options: captcha ? { captchaToken: captcha } : undefined })
+    const { error } = await supabase.auth.signInWithPassword({ ...parsed.data, options: captcha ? { captchaToken: captcha } : undefined })
     setBusy(false)
     // a Turnstile token is single-use
     if (captchaEnabled) { setCaptcha(null); setCaptchaRun((n) => n + 1) }
@@ -70,8 +67,8 @@ export default function LoginPage() {
       setErr(friendlyError(error))
       return
     }
-    // The profile is loaded once by AuthContext; GuestOnly then routes admins to /admin and members to /app.
-    if (data.user && from && from !== '/login') navigate(from, { replace: true })
+    // Nothing else to do: AuthContext loads the profile and GuestOnly sends admins to the Admin Dashboard
+    // and members back to the page they asked for (homeAfterLogin in components/Guards.tsx).
   }
 
   async function resend() {

@@ -22,9 +22,18 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
+/** Where a signed-in user goes from the login/register pages: admins always into the Admin Dashboard
+ *  (or the admin page they asked for), members back to the page they asked for, else their dashboard. */
+export function homeAfterLogin(isAdmin: boolean, from?: string | null) {
+  const wanted = from && from !== '/login' && from !== '/register' ? from : null
+  if (isAdmin) return wanted?.startsWith('/admin') ? wanted : '/admin'
+  return wanted && !wanted.startsWith('/admin') ? wanted : '/app'
+}
+
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { user, isAdmin, loading } = useAuth()
+  const location = useLocation()
   if (loading) return <PageFallback />
-  if (user) return <Navigate to={isAdmin ? '/admin' : '/app'} replace />
+  if (user) return <Navigate to={homeAfterLogin(isAdmin, (location.state as { from?: string } | null)?.from)} replace />
   return <>{children}</>
 }
