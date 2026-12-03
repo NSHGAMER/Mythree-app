@@ -1,7 +1,6 @@
 import { HandHeart, ShieldCheck, Sparkles, Unlock } from 'lucide-react'
 import { Link, Navigate } from 'react-router-dom'
 import { buttonClass, Card } from '../../components/ui'
-import { useApp } from '../../context/AppContext'
 import { useAuth } from '../../context/AuthContext'
 import { useDocumentTitle } from '../../hooks/useAsync'
 import { PageHero } from './About'
@@ -9,9 +8,7 @@ import { PageHero } from './About'
 export default function GuruDakshinaInfo() {
   useDocumentTitle('Guru Dakshina')
   const { user } = useAuth()
-  const { settings } = useApp()
   if (user) return <Navigate to="/app/guru-dakshina" replace />
-  const amount = settings?.suggested_contribution ?? 151
   return (
     <>
       <PageHero eyebrow="Guru Dakshina" title="An offering of gratitude" sanskrit="गुरुदक्षिणा">
@@ -21,9 +18,8 @@ export default function GuruDakshinaInfo() {
         <Card className="relative overflow-hidden border-gold/50 p-8 text-center sm:p-12">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-maroon via-gold to-saffron" />
           <HandHeart className="mx-auto size-12 text-gold" />
-          <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-ink-3">Suggested contribution</p>
-          <p className="mt-1 font-display text-6xl text-maroon-ink">₹{amount}</p>
-          <p className="mx-auto mt-4 max-w-lg text-ink-2">You may offer any amount you wish – or nothing at all. Contributions support printing and posting textbooks, exam papers and teachers.</p>
+          <p className="mt-4 font-display text-3xl text-maroon-ink">Any amount you wish – or nothing at all</p>
+          <p className="mx-auto mt-4 max-w-lg text-ink-2">Guru Dakshina is entirely optional and you choose the amount yourself. Contributions support printing and posting textbooks, exam papers and teachers.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/login" state={{ from: '/app/guru-dakshina' }} className={buttonClass('gold', 'lg')}>
               Sign in to contribute

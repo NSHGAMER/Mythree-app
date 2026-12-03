@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { CheckCircle2, Clock, FileText, HandHeart, Heart, Info, Lock, ShieldCheck, XCircle } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Alert, Button, Card, cx, EmptyState, PageHeader, Pill, SkeletonCards } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
@@ -18,10 +18,10 @@ export default function GuruDakshinaPage() {
   useDocumentTitle('Guru Dakshina')
   const { settings, online } = useApp()
   const { profile } = useAuth()
-  const suggested = settings?.suggested_contribution ?? 151
   const min = settings?.min_contribution ?? 11
-  const presets = useMemo(() => Array.from(new Set([suggested, 251, 501, 1001])).sort((a, b) => a - b), [suggested])
-  const [amount, setAmount] = useState<number>(suggested)
+  // Quick-pick amounts only – no suggested or pre-selected amount (Guru Dakshina is optional and separate from the ₹151 registration fee).
+  const presets = [251, 501, 1001]
+  const [amount, setAmount] = useState<number | null>(null)
   const [custom, setCustom] = useState('')
   const [note, setNote] = useState('')
   const [phase, setPhase] = useState<Phase>('idle')
@@ -30,7 +30,7 @@ export default function GuruDakshinaPage() {
   const cfg = useAsync(() => api.paymentsConfig().catch(() => ({ enabled: false, key_id: null, test_mode: false })), [])
   const history = useAsync(() => api.myContributions(), [])
 
-  const value = custom ? Number(custom) : amount
+  const value = custom ? Number(custom) : (amount ?? NaN)
   const valid = Number.isFinite(value) && value >= min && value <= 100000 && Number.isInteger(value)
 
   async function contribute() {
@@ -121,7 +121,8 @@ export default function GuruDakshinaPage() {
           ) : (
             <>
               <p className="text-sm font-bold uppercase tracking-widest text-ink-3">Choose an amount</p>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <p className="mt-1 text-sm text-ink-3">Entirely optional – choose any amount you wish, or simply leave this page if you prefer not to contribute.</p>
+              <div className="mt-3 grid grid-cols-3 gap-3">
                 {presets.map((p) => (
                   <button
                     key={p}
@@ -131,7 +132,6 @@ export default function GuruDakshinaPage() {
                     }}
                     className={cx('relative rounded-2xl border-2 px-3 py-4 text-center transition', !custom && amount === p ? 'border-maroon bg-maroon-soft' : 'border-line hover:border-line-strong')}
                   >
-                    {p === suggested && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-bold uppercase text-[#2e1d12]">Suggested</span>}
                     <span className="font-display text-2xl text-ink">₹{p.toLocaleString('en-IN')}</span>
                   </button>
                 ))}
@@ -152,7 +152,7 @@ export default function GuruDakshinaPage() {
               {err && <Alert tone="danger" className="mt-4">{err}</Alert>}
               {phase === 'verifying' && <Alert tone="info" className="mt-4" icon={<Clock className="size-5" />}>Verifying your payment securely… please don’t close this page.</Alert>}
               <Button variant="gold" size="lg" className="mt-6 w-full" disabled={!valid || !online} loading={phase === 'creating' || phase === 'verifying' || phase === 'paying'} onClick={contribute} icon={<HandHeart className="size-5" />}>
-                Offer {valid ? `₹${value.toLocaleString('en-IN')}` : ''} Guru Dakshina
+                {valid ? `Offer ₹${value.toLocaleString('en-IN')} Guru Dakshina` : 'Choose an amount to offer'}
               </Button>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-ink-3">
                 <Lock className="size-3.5" /> Secured by Razorpay · UPI, cards, net banking {cfg.data?.test_mode && <Pill tone="info">Test mode</Pill>}

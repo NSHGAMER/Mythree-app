@@ -227,7 +227,7 @@ export function PublicFooter() {
             </div>
           </div>
           <p className="mt-4 max-w-sm text-sm text-ink-3">
-            A home for Sanskrit learning. Read your printed textbook, practise in the app, and grow with a community of learners.
+            A home for Samskrit learning. Read your printed textbook, practise in the app, and grow with a community of learners.
           </p>
           <p className="mt-3 text-sm text-ink-2" lang="kn" style={{ fontFamily: 'var(--font-kannada)' }}>
             ಮೈತ್ರೀ ಸಂಸ್ಕೃತ-ಸಂಸ್ಕೃತಿ ಪ್ರತಿಷ್ಠಾನ(ರಿ), ಬೆಂಗಳೂರು

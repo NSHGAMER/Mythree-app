@@ -26,11 +26,11 @@ const noHorizontalScroll = async (page: Page) =>
 test('public Programme page keeps the 180-day journey and lists published programmes from the database', async ({ page }) => {
   await prepare(page)
   await page.goto('/programme')
-  await expect(page.getByRole('heading', { name: /180-day Sanskrit journey/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /180-day Samskrit journey/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Finish sooner' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Or take longer' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Our programmes' })).toBeVisible({ timeout: 20000 })
-  const card = page.getByTestId('programme-card').filter({ hasText: 'Sanskrit Learning Programme' })
+  const card = page.getByTestId('programme-card').filter({ hasText: 'Samskrit Learning Programme' })
   await expect(card).toBeVisible()
   await expect(card.getByTestId('programme-fee')).toHaveText('Registration Fee: ₹151')
   await expect(card.getByRole('link', { name: 'Register', exact: true })).toBeVisible()
@@ -67,7 +67,7 @@ test('member sees "Chapter Learning Materials" before the test; admin pages load
     await expect(adminPage.getByText(`Draft link ${tag}`)).toBeVisible()
     await adminPage.goto('/admin/programmes')
     await expect(adminPage.getByRole('heading', { name: 'Programme Management' })).toBeVisible()
-    await expect(adminPage.getByText('Sanskrit Learning Programme')).toBeVisible()
+    await expect(adminPage.getByText('Samskrit Learning Programme')).toBeVisible()
     await adminPage.close()
   } finally {
     await admin.from('chapter_materials').delete().in('id', (rows.data ?? []).map((r) => r.id))

@@ -148,7 +148,7 @@ export default function AdminChapterEditor() {
 
       <Card className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
         <Input label="Title (English)" value={form.title} onChange={(e) => set('title', e.target.value)} required />
-        <Input label="Title (Sanskrit)" value={form.title_sanskrit} onChange={(e) => set('title_sanskrit', e.target.value)} lang="sa" />
+        <Input label="Title (Samskrit)" value={form.title_sanskrit} onChange={(e) => set('title_sanskrit', e.target.value)} lang="sa" />
         <Textarea label="Description" value={form.description} onChange={(e) => set('description', e.target.value)} wrapperClass="sm:col-span-2" rows={3} />
         <Input label="Textbook reference" value={form.textbook_reference} onChange={(e) => set('textbook_reference', e.target.value)} hint="e.g. Textbook pages 12–24" />
         <Textarea label="Learning objectives (one per line)" value={form.learning_objectives} onChange={(e) => set('learning_objectives', e.target.value)} rows={3} />

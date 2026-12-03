@@ -7,7 +7,7 @@ const URL_ = process.env.VITE_SUPABASE_URL ?? ''
 const KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? ''
 const PASSWORD = process.env.E2E_PASSWORD ?? process.env.LOADTEST_PASSWORD
 const DEMO = 'demo-spoken-sanskrit-weekend'
-const DEMO_NAME = 'Spoken Sanskrit – Weekend Batch (demonstration)'
+const DEMO_NAME = 'Spoken Samskrit – Weekend Batch (demonstration)'
 
 const prepare = (page: Page) =>
   page.addInitScript(() => {
@@ -37,7 +37,7 @@ test.describe('About page', () => {
     expect(m.family).toMatch(/Tiro Devanagari Sanskrit/)
     expect(m.align).toBe('center')
     expect(m.marginTop).toBe('12px')
-    expect(m.heading).toBe('A home for Sanskrit')
+    expect(m.heading).toBe('A home for Samskrit')
     await noHorizontalScroll(page)
     // the shared hero keeps 20px on the other pages
     await page.goto('/contact')
@@ -53,7 +53,7 @@ test.describe('Programme page – states', () => {
     await page.route(/\/rest\/v1\/rpc\/public_programmes/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }))
     await page.goto('/programme')
     await expect(page.getByTestId('programmes-empty')).toBeVisible({ timeout: 15000 })
-    await expect(page.getByRole('heading', { name: /180-day Sanskrit journey/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /180-day Samskrit journey/ })).toBeVisible()
     // error: every attempt fails → message with "Try again"; the rest of the page stays
     await page.unroute(/\/rest\/v1\/rpc\/public_programmes/)
     await page.route(/\/rest\/v1\/rpc\/public_programmes/, (r) => r.abort('failed'))
@@ -88,7 +88,7 @@ test.describe('Programme page – follows Programme Management', () => {
 
   test('published programmes from the database, with fee and registration status, on every screen size', async ({ page }) => {
     await prepare(page)
-    const main = page.getByTestId('programme-card').filter({ hasText: 'Sanskrit Learning Programme' })
+    const main = page.getByTestId('programme-card').filter({ hasText: 'Samskrit Learning Programme' })
     const demo = page.getByTestId('programme-card').filter({ hasText: DEMO_NAME })
     // The desktop run of the next test edits the demo programme for a few seconds; re-check until the page and the
     // database agree (the demo is in its normal state again) instead of failing on that shared moment.

@@ -319,7 +319,7 @@ export default function DashboardPage() {
               <div>
                 <p className="font-semibold text-ink">Guru Dakshina</p>
                 <p className="mt-0.5 text-sm text-ink-3">
-                  {d.contributed_paise > 0 ? 'Thank you for your Guru Dakshina. 🙏' : `Voluntary · suggested ₹${d.settings.suggested_contribution}. Optional and separate from the registration fee.`}
+                  {d.contributed_paise > 0 ? 'Thank you for your Guru Dakshina. 🙏' : 'Voluntary · any amount you choose. Optional and separate from the registration fee.'}
                 </p>
                 <Link to="/app/guru-dakshina" className="mt-2 inline-block text-sm font-semibold text-gold-ink hover:underline">Open Guru Dakshina →</Link>
               </div>

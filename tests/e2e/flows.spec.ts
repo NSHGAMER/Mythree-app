@@ -90,7 +90,7 @@ test('admin: analytics → member table → member profile → exams → chapter
   await page.goto('/admin/exams')
   await expect(page.getByRole('heading', { name: /Final exam/ })).toBeVisible()
   await page.goto('/admin/chapters')
-  await expect(page.getByText('The Sanskrit Alphabet')).toBeVisible()
+  await expect(page.getByText('The Samskrit Alphabet')).toBeVisible()
   await shot(page, '10-admin-chapters')
   await page.goto('/admin/faqs')
   await expect(page.getByText(/Is it compulsory/)).toBeVisible()

@@ -59,7 +59,6 @@ export default function AdminSettings() {
       <Card className="space-y-4 p-5 sm:p-6">
         <h2 className="text-xl text-ink">Guru Dakshina</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {numIn('suggested_contribution', 'Suggested amount (₹)', 'Shown as the suggested contribution', 1)}
           {numIn('min_contribution', 'Minimum amount (₹)', undefined, 1)}
         </div>
       </Card>

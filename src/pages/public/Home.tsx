@@ -50,7 +50,7 @@ export default function HomePage() {
               <Sparkles className="size-3.5" /> {days}-day guided programme
             </p>
             <h1 className="mt-5 text-[2.6rem] leading-[1.05] text-ink sm:text-6xl">
-              Bring <span className="text-gradient-gold">Sanskrit</span> home, one chapter at a time.
+              Bring <span className="text-gradient-gold">Samskrit</span> home, one chapter at a time.
             </h1>
             <p className="mt-4 text-2xl text-maroon-ink sm:text-3xl">
               <span lang="kn" style={{ fontFamily: 'var(--font-kannada)' }}>ನಮ್ಮ ಮನೆ</span> –{' '}
@@ -88,7 +88,7 @@ export default function HomePage() {
             <div className="relative overflow-hidden rounded-[2rem] border-4 border-[#e8cf9a] shadow-[var(--shadow-lift)] dark:border-[#5a4530]">
               <picture>
                 <source type="image/webp" srcSet="/images/promo-480.webp 480w, /images/promo-800.webp 800w, /images/promo-1080.webp 1080w" sizes="(min-width: 1024px) 520px, 90vw" />
-                <img src="/images/promo-1080.jpg" alt="A family learning Sanskrit together under a banyan tree – Namma Mane Samskritagriham" width={1080} height={1144} className="h-auto w-full" fetchPriority="high" />
+                <img src="/images/promo-1080.jpg" alt="A family learning Samskrit together under a banyan tree – Namma Mane Samskritagriham" width={1080} height={1144} className="h-auto w-full" fetchPriority="high" />
               </picture>
             </div>
             <FloatingChip className="-left-3 top-10 sm:-left-8" delay={0.9} icon={<Flame className="size-5 text-saffron" />} title="12-day streak" sub="Keep the lamp lit" />
@@ -105,7 +105,7 @@ export default function HomePage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: <UserPlus />, title: 'Register', text: 'Create your account with your postal address and pay the one-time ₹151 registration fee.' },
-            { icon: <PackageCheck />, title: 'Receive your textbook', text: 'The organisation posts the printed Sanskrit textbook to your home.' },
+            { icon: <PackageCheck />, title: 'Receive your textbook', text: 'The organisation posts the printed Samskrit textbook to your home.' },
             { icon: <BookOpenCheck />, title: 'Read, then test', text: 'Study a chapter from the book, then take its test in the app to complete it.' },
             { icon: <ScrollText />, title: 'Final exam by post', text: 'Finish every chapter, tap “I am ready”, and your question paper is posted to you.' },
           ].map((s, i) => (
@@ -203,7 +203,7 @@ export default function HomePage() {
             <h2 className="mt-2 text-3xl text-white sm:text-4xl">Maitrī Samskṛta-Samskṛti Pratiṣṭhāna</h2>
             <p className="mt-1 text-[#e0b24c]" lang="kn" style={{ fontFamily: 'var(--font-kannada)' }}>ಮೈತ್ರೀ ಸಂಸ್ಕೃತ-ಸಂಸ್ಕೃತಿ ಪ್ರತಿಷ್ಠಾನ(ರಿ), ಬೆಂಗಳೂರು</p>
             <p className="mt-5 max-w-2xl leading-relaxed text-[#f4e9da]/80">
-              Mythree brings Sanskrit into every home – grandparents, parents and children learning together. Our emblem carries the
+              Mythree brings Samskrit into every home – grandparents, parents and children learning together. Our emblem carries the
               Upaniṣadic call <span lang="sa" className="sanskrit text-[#f6dc9c]">स्वाध्यायप्रवचनाभ्यां न प्रमदितव्यम्</span> – “never neglect
               self-study and teaching”.
             </p>
@@ -224,7 +224,7 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-ink">Guru Dakshina · गुरुदक्षिणा</p>
                 <h2 className="mt-2 text-3xl text-ink">An offering of gratitude – entirely voluntary</h2>
                 <p className="mt-3 max-w-2xl text-ink-2">
-                  Beyond the one-time registration fee, if you wish, you may offer a Guru Dakshina (suggested ₹{settings?.suggested_contribution ?? 151}) to
+                  Beyond the one-time registration fee, if you wish, you may offer a Guru Dakshina of any amount you choose to
                   support textbooks, postage and teachers. It never affects your access, tests, rewards or exam.
                 </p>
               </div>

@@ -16,7 +16,7 @@ export default defineConfig({
         id: '/',
         name: 'Mythree – संस्कृतगृहम्',
         short_name: 'Mythree',
-        description: 'Learn Sanskrit chapter by chapter with Mythree – संस्कृतगृहम्.',
+        description: 'Learn Samskrit chapter by chapter with Mythree – संस्कृतगृहम्.',
         lang: 'en-IN',
         start_url: '/?source=pwa',
         scope: '/',

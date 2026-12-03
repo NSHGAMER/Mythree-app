@@ -13,7 +13,7 @@ export default function ProgrammePage() {
   const pass = settings?.default_pass_percentage ?? 70
   return (
     <>
-      <PageHero eyebrow="Learning programme" title={`The ${days}-day Sanskrit journey`} sanskrit="शनैः शनैः – step by step">
+      <PageHero eyebrow="Learning programme" title={`The ${days}-day Samskrit journey`} sanskrit="शनैः शनैः – step by step">
         A structured programme built around your printed textbook, with the app as your practice partner.
       </PageHero>
       <div className="mx-auto max-w-5xl px-4 py-14">

@@ -129,7 +129,7 @@ export default function AdminVideos() {
               <Input label="Order" type="number" min={1} value={edit.position} onChange={(e) => setEdit({ ...edit, position: Number(e.target.value) })} />
               <Input label="Title" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} />
             </div>
-            <Input label="Title (Sanskrit, optional)" value={edit.title_sanskrit} onChange={(e) => setEdit({ ...edit, title_sanskrit: e.target.value })} />
+            <Input label="Title (Samskrit, optional)" value={edit.title_sanskrit} onChange={(e) => setEdit({ ...edit, title_sanskrit: e.target.value })} />
             <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
               <Select label="Source" value={edit.provider} onChange={(e) => setEdit({ ...edit, provider: e.target.value as 'youtube' | 'url' })} options={[{ value: 'youtube', label: 'YouTube (unlisted)' }, { value: 'url', label: 'MP4 link' }]} />
               <Input label={edit.provider === 'youtube' ? 'YouTube link or video ID' : 'https:// link to MP4'} value={edit.video_ref} onChange={(e) => setEdit({ ...edit, video_ref: e.target.value })} />

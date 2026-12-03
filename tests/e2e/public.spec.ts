@@ -22,7 +22,7 @@ test('splash screen shows the official logo, then the homepage', async ({ page }
   await expect(page.getByRole('status', { name: 'Loading Mythree' })).toBeVisible()
   await expect(page.getByRole('status', { name: 'Loading Mythree' }).getByRole('img', { name: 'Mythree' })).toBeVisible()
   await expect(page.getByRole('status', { name: 'Loading Mythree' })).toBeHidden({ timeout: 6000 })
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Sanskrit')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Samskrit')
 })
 
 test.describe('public pages', () => {

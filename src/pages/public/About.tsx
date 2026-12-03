@@ -23,15 +23,15 @@ export default function AboutPage() {
   useDocumentTitle('About us')
   return (
     <>
-      <PageHero eyebrow="About us" title="A home for Sanskrit" sanskrit="स्वाध्यायप्रवचनाभ्यां न प्रमदितव्यम्" sanskritClassName="text-[22px] leading-[1.4]">
+      <PageHero eyebrow="About us" title="A home for Samskrit" sanskrit="स्वाध्यायप्रवचनाभ्यां न प्रमदितव्यम्" sanskritClassName="text-[22px] leading-[1.4]">
         Mythree – <span lang="sa" className="sanskrit">संस्कृतगृहम्</span> is the learning programme of Maitrī Samskṛta-Samskṛti Pratiṣṭhāna, Bengaluru.
       </PageHero>
       <div className="mx-auto max-w-5xl px-4 py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <div className="space-y-5 text-[1.05rem] leading-relaxed text-ink-2">
             <p>
-              Sanskrit is not only the language of our scriptures and sciences – it is a living thread that connects families across
-              generations. The idea behind <strong>Namma Mane – Samskṛtagṛham</strong> (“our home, a home of Sanskrit”) is simple: when a family
+              Samskrit is not only the language of our scriptures and sciences – it is a living thread that connects families across
+              generations. The idea behind <strong>Namma Mane – Samskṛtagṛham</strong> (“our home, a home of Samskrit”) is simple: when a family
               learns together, the language comes alive at home.
             </p>
             <p>

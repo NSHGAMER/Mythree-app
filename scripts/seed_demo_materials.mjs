@@ -20,10 +20,10 @@ const card = (title, body) => `<!doctype html><meta charset="utf-8"><style>
 
 const browser = await chromium.launch(process.platform === 'win32' ? { channel: 'chrome' } : {})
 const page = await browser.newPage({ viewport: { width: 900, height: 620 }, deviceScaleFactor: 1 })
-await page.setContent(card('स्वराः – The Sanskrit vowels', `<p class="s">Chapter 1 · read each letter aloud, then its transliteration</p><div class="g">${vowels.map((v) => { const [d, t] = v.split(' '); return `<div class="c"><b>${d}</b><span>${t}</span></div>` }).join('')}</div>`))
+await page.setContent(card('स्वराः – The Samskrit vowels', `<p class="s">Chapter 1 · read each letter aloud, then its transliteration</p><div class="g">${vowels.map((v) => { const [d, t] = v.split(' '); return `<div class="c"><b>${d}</b><span>${t}</span></div>` }).join('')}</div>`))
 const png = await page.screenshot({ type: 'png' })
-await page.setContent(card('Chapter 1 notes – The Sanskrit alphabet', `<p class="s">Short study notes for the demonstration</p><ol>
-  <li>Sanskrit is written in Devanāgarī, from left to right, with a headline (शिरोरेखा) over each word.</li>
+await page.setContent(card('Chapter 1 notes – The Samskrit alphabet', `<p class="s">Short study notes for the demonstration</p><ol>
+  <li>Samskrit is written in Devanāgarī, from left to right, with a headline (शिरोरेखा) over each word.</li>
   <li>There are 13 core vowels (स्वराः) plus anusvāra (ं) and visarga (ः).</li>
   <li>Consonants (व्यञ्जनानि) are grouped by where they are pronounced: throat, palate, roof, teeth and lips.</li>
   <li>Practise: write अ आ इ ई उ ऊ five times each, saying each sound aloud.</li>
@@ -56,11 +56,11 @@ async function file(chapter, name, body, contentType) {
 }
 const [c1, c2, c3] = chapters
 const rows = [
-  { chapter_id: c1.id, type: 'image', title: '[Demo] Vowel chart – स्वराः', description: 'All Sanskrit vowels with transliteration. Read each one aloud before the test.', storage_path: await file(c1.id, 'v.png', png, 'image/png'), position: 1, status: 'published' },
+  { chapter_id: c1.id, type: 'image', title: '[Demo] Vowel chart – स्वराः', description: 'All Samskrit vowels with transliteration. Read each one aloud before the test.', storage_path: await file(c1.id, 'v.png', png, 'image/png'), position: 1, status: 'published' },
   { chapter_id: c1.id, type: 'pdf', title: '[Demo] Chapter 1 study notes', description: 'One-page notes on the Devanāgarī script and how to practise.', storage_path: await file(c1.id, 'n.pdf', pdf, 'application/pdf'), position: 2, status: 'published' },
-  { chapter_id: c1.id, type: 'url', title: '[Demo] Devanāgarī script – overview', description: 'Background reading on the script used for Sanskrit.', external_url: 'https://en.wikipedia.org/wiki/Devanagari', position: 3, status: 'published' },
+  { chapter_id: c1.id, type: 'url', title: '[Demo] Devanāgarī script – overview', description: 'Background reading on the script used for Samskrit.', external_url: 'https://en.wikipedia.org/wiki/Devanagari', position: 3, status: 'published' },
   { chapter_id: c1.id, type: 'url', title: '[Demo] Draft – not visible to members', description: 'Shows that drafts stay hidden until published.', external_url: 'https://en.wikipedia.org/wiki/Sanskrit', position: 4, status: 'draft' },
-  { chapter_id: c2.id, type: 'url', title: '[Demo] Sanskrit greetings – background', description: 'Reading on Sanskrit as a spoken language.', external_url: 'https://en.wikipedia.org/wiki/Sanskrit', position: 1, status: 'published' },
+  { chapter_id: c2.id, type: 'url', title: '[Demo] Samskrit greetings – background', description: 'Reading on Samskrit as a spoken language.', external_url: 'https://en.wikipedia.org/wiki/Sanskrit', position: 1, status: 'published' },
   { chapter_id: c3.id, type: 'url', title: '[Demo] Pronouns – reference (disabled example)', description: 'Disabled items are hidden from members even when published.', external_url: 'https://en.wikipedia.org/wiki/Sanskrit_grammar', position: 1, status: 'published', is_enabled: false },
 ]
 const { data, error } = await db.from('chapter_materials').insert(rows.map((r) => ({ is_enabled: true, ...r }))).select('title, type, status, is_enabled, mime_type, size_bytes')
