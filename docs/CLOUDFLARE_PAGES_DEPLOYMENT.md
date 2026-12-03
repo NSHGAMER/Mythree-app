@@ -61,3 +61,41 @@ Google decides when and how the site appears; new sites usually take days to wee
 
 ## 5. Production later
 This is a demonstration on the staging database. For the real launch the same Pages project switches to the production Supabase values after the production rollout is approved (`docs/PRODUCTION_ROLLOUT.md`), with `VITE_DEMO_MODE` removed.
+
+## 6. Approved sequence (3 Dec 2026) – phase 1: `pages.dev` preview only
+Approved by the owner: create the Pages project from GitHub, deploy to the temporary `*.pages.dev` address, test, and **only after a second
+approval** attach `mythreesamskritam.org`.
+
+### Checks already done (no Cloudflare access needed)
+| Check | Result |
+|---|---|
+| Clean-clone build exactly as Pages runs it (`npm ci`, `npm run build:cloudflare`, staging values, `VITE_DEMO_MODE=true`) | ✅ builds, writes `_headers`, ✓ connected to staging (commit `057f70e`) |
+| Same build **without** the staging values | ❌ refused by `check-build-target.mjs demo` → Cloudflare marks the deploy failed instead of publishing a site that is not connected to staging |
+| Staging payments | `payments-config` → `{"enabled":false}` – no Razorpay keys, live mode impossible |
+| Anonymous reads of `profiles`, `registration_payments`, `audit_log`, `admin_allowlist`, `exam_submission_pages`, `chapter_materials` | none returned / permission denied |
+| Anonymous admin function call | `permission denied` |
+| Staging Auth settings (public endpoint) | **`disable_signup: false`** – direct API sign-ups are still possible (accounts would be unconfirmed: e-mail confirmation is on, and the built-in mailer only reaches organisation members). **Owner step: turn sign-ups off** (§3 D.3) before the public link is shared |
+| `ALLOWED_ORIGINS` on staging | **not set** → the Edge Functions answer every origin (`*`), so the `pages.dev` address and the domain work without a change. Every function still requires a valid user token or a webhook signature, so `*` exposes no data. Left unchanged as instructed; for production it must list the real origins |
+| Auth redirects | the app builds them from the page's own address (`https://<project>.pages.dev/auth/callback`, `/reset-password`). Supabase only follows them if they are in staging's **Redirect URLs**; otherwise it falls back to the Site URL. The allow-list cannot be read from here – owner adds `https://*.pages.dev/**` (or the exact project address) and later `https://mythreesamskritam.org/**` |
+
+### Owner step needed – Cloudflare access
+The Cloudflare connector is not signed in and this computer has no Cloudflare login, so the project cannot be created from here. Either:
+- **Dashboard (≈ 5 min):** Workers & Pages → Create → Pages → **Connect to Git** → authorise the Cloudflare GitHub app for `NSHGAMER/Mythree-app` →
+  production branch `feature/professor-requirements`, framework preset *None*, build command `npm run build:cloudflare`, output `dist`,
+  variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (staging publishable key), `VITE_DEMO_MODE=true`, `NODE_VERSION=24` → Save and Deploy.
+  Do **not** add a custom domain. Send me the `https://….pages.dev` address.
+- **Or** authorise Cloudflare in Claude Code (`/mcp`) and I create it with the same settings.
+
+### Phase-1 tests I run on the `pages.dev` address
+`BASE_URL=https://<project>.pages.dev E2E_DEMO=1 npx playwright test demo-site public` (all public routes, refresh, banner, canonical,
+robots/sitemap, 4 screen sizes) + staging-login tests for the admin pages and a member + response headers (CSP, HSTS) + a check that the
+loaded JavaScript only contains the staging project address.
+
+## 7. Rollback
+| Situation | Action | Effect |
+|---|---|---|
+| Bad preview build | Pages project → Deployments → an earlier deployment → **Rollback to this deployment** | instant; nothing else changes |
+| Take the preview offline | Pages project → Settings → **Delete project** (or pause automatic deployments) | the `pages.dev` address stops; GitHub, Supabase and Vercel unaffected |
+| After the domain is attached (phase 2) | Pages project → Custom domains → **Remove** `mythreesamskritam.org`; delete the `www` CNAME and the redirect rule | the domain stops serving the site within minutes; DNSSEC/SSL settings can stay |
+| Code | `git revert` the demo commits on `feature/professor-requirements`; `main` was never changed | – |
+Vercel production (`mythree-five.vercel.app`), Supabase production and `main` are not touched in any phase.
