@@ -200,7 +200,7 @@ export default function HomePage() {
           <motion.img {...fadeUp} src="/images/logo.webp" alt="Mythree emblem" width={220} height={220} className="mx-auto size-44 rounded-full shadow-[0_0_80px_-10px_rgb(224_178_76/0.6)] sm:size-56" />
           <motion.div {...fadeUp}>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e0b24c]">About us</p>
-            <h2 className="mt-2 text-3xl text-white sm:text-4xl">Maitrī Samskṛta-Samskṛti Pratiṣṭhāna</h2>
+            <h2 className="mt-2 text-3xl text-white sm:text-4xl">Mythree Samskṛta-Samskṛti Pratiṣṭhāna</h2>
             <p className="mt-1 text-[#e0b24c]" lang="kn" style={{ fontFamily: 'var(--font-kannada)' }}>ಮೈತ್ರೀ ಸಂಸ್ಕೃತ-ಸಂಸ್ಕೃತಿ ಪ್ರತಿಷ್ಠಾನ(ರಿ), ಬೆಂಗಳೂರು</p>
             <p className="mt-5 max-w-2xl leading-relaxed text-[#f4e9da]/80">
               Mythree brings Samskrit into every home – grandparents, parents and children learning together. Our emblem carries the

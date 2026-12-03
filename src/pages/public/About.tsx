@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero eyebrow="About us" title="A home for Samskrit" sanskrit="स्वाध्यायप्रवचनाभ्यां न प्रमदितव्यम्" sanskritClassName="text-[22px] leading-[1.4]">
-        Mythree – <span lang="sa" className="sanskrit">संस्कृतगृहम्</span> is the learning programme of Maitrī Samskṛta-Samskṛti Pratiṣṭhāna, Bengaluru.
+        Mythree – <span lang="sa" className="sanskrit">संस्कृतगृहम्</span> is the learning programme of Mythree Samskṛta-Samskṛti Pratiṣṭhāna, Bengaluru.
       </PageHero>
       <div className="mx-auto max-w-5xl px-4 py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">

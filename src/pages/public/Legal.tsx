@@ -24,7 +24,7 @@ export function PrivacyPage() {
       <PageHero eyebrow="Legal" title="Privacy Policy" />
       <LegalBody>
         <p>
-          This policy explains how Mythree – संस्कृतगृहम्, operated by Maitrī Samskṛta-Samskṛti Pratiṣṭhāna (R), Bengaluru (“we”), collects and
+          This policy explains how Mythree – संस्कृतगृहम्, operated by Mythree Samskṛta-Samskṛti Pratiṣṭhāna (R), Bengaluru (“we”), collects and
           uses your personal data. We follow the Digital Personal Data Protection Act, 2023 (India).
         </p>
         <h2>What we collect</h2>

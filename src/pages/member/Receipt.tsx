@@ -32,7 +32,7 @@ export default function ReceiptPage() {
             <Logo size={64} />
             <div>
               <p className="font-display text-2xl text-[#7a1f2b]">Mythree – संस्कृतगृहम्</p>
-              <p className="text-xs">Maitrī Samskṛta-Samskṛti Pratiṣṭhāna (R), Bengaluru</p>
+              <p className="text-xs">Mythree Samskṛta-Samskṛti Pratiṣṭhāna (R), Bengaluru</p>
             </div>
           </div>
           <div className="text-right">
