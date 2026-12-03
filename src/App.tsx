@@ -8,6 +8,7 @@ import { SplashScreen } from './components/SplashScreen'
 import { useApp } from './context/AppContext'
 import { useAuth } from './context/AuthContext'
 import { isSupabaseConfigured } from './lib/supabase'
+import { CanonicalUrl } from './components/SiteMeta'
 import HomePage from './pages/public/Home'
 import { ForbiddenPage, MaintenancePage, NotFoundPage, ServerErrorPage, SetupRequiredPage } from './pages/public/StatusPages'
 
@@ -95,6 +96,7 @@ export default function App() {
     <>
       <AnimatePresence>{splash && <SplashScreen onDone={done} />}</AnimatePresence>
       <PwaUpdater />
+      <CanonicalUrl />
       {maintenance ? (
         <MaintenancePage message={settings?.maintenance_message ?? undefined} />
       ) : (

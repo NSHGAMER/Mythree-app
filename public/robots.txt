@@ -3,3 +3,5 @@ Allow: /
 Disallow: /app
 Disallow: /admin
 Disallow: /auth
+
+Sitemap: https://mythreesamskritam.org/sitemap.xml

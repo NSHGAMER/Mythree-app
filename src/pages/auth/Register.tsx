@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { DEMO_MODE } from '../../lib/site'
 import { ArrowLeft, ArrowRight, Check, IndianRupee, MailCheck, MonitorSmartphone, School, UserPlus } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
@@ -91,6 +92,7 @@ export default function RegisterPage() {
       if (firstBad >= 0) setStep(firstBad)
       return
     }
+    if (DEMO_MODE) return setErr('This is the demonstration version of Mythree – new registrations are not open yet. Please check back soon.')
     const d = parsed.data
     const minor = (ageFromDob(d.date_of_birth) ?? 99) < 18
     if (captchaEnabled && !captcha) return setErr('Please complete the security check.')

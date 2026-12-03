@@ -45,6 +45,7 @@ import { Logo, Wordmark } from './Brand'
 import { Chatbot } from './Chatbot'
 import { CookieBanner } from './CookieBanner'
 import { InstallBanner, OfflineBanner } from './Pwa'
+import { DemoBanner } from './SiteMeta'
 import { buttonClass, cx, SkeletonCards } from './ui'
 
 export function ThemeToggle({ className }: { className?: string }) {
@@ -97,6 +98,7 @@ export function PublicLayout() {
     <div className="flex min-h-dvh flex-col">
       <ScrollToTop />
       <OfflineBanner />
+      <DemoBanner />
       <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-xl safe-top no-print">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.5rem]">
           <Wordmark />
@@ -370,6 +372,8 @@ export function MemberLayout() {
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/85 backdrop-blur-xl safe-top no-print">
         <OfflineBanner />
+        <DemoBanner />
+      <DemoBanner />
         <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
           <div className="lg:hidden">
             <Wordmark to="/app" compact />
@@ -474,6 +478,8 @@ export function AdminLayout() {
       </AnimatePresence>
       <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/85 backdrop-blur-xl safe-top no-print">
         <OfflineBanner />
+        <DemoBanner />
+      <DemoBanner />
         <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
           <button className="grid size-10 place-items-center rounded-xl lg:hidden" onClick={() => setOpen(true)} aria-label="Open admin menu">
             <Menu className="size-6" />
@@ -510,6 +516,7 @@ export function CenteredShell({ children }: { children: ReactNode }) {
   return (
     <div className="paisley-bg flex min-h-dvh flex-col">
       <OfflineBanner />
+      <DemoBanner />
       <div className="flex items-center justify-between px-4 py-4 sm:px-8">
         <Wordmark />
         <ThemeToggle />
